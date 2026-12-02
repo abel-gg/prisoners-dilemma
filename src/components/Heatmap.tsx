@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type KeyboardEvent } from 'react'
+import { useId, useRef, type CSSProperties, type KeyboardEvent } from 'react'
 import { useCopy } from '../i18n/LocaleProvider'
 import { heatColor } from './heatColor'
 import { useSimulation } from '../simulation/SimulationProvider'
@@ -17,6 +17,7 @@ interface Props {
 export function Heatmap({ selected, onSelect }: Props) {
   const copy = useCopy()
   const ui = copy.simulation.heatmap
+  const titleId = useId()
   const { result } = useSimulation()
   const order = result.ranking.map((e) => e.id)
   const at = (a: string, b: string) => result.matrix[result.ids.indexOf(a)][result.ids.indexOf(b)]
@@ -43,12 +44,15 @@ export function Heatmap({ selected, onSelect }: Props) {
   }
   return (
     <figure className="heatmap">
+      {/* Outside the scrolling box, so the title stays put when the cells scroll sideways. */}
+      <p className="heatmap-title" id={titleId}>
+        {ui.title}
+      </p>
       <div className="heatmap-scroll">
-        <table className="heatmap-table">
-          <caption>{ui.title}</caption>
+        <table className="heatmap-table" aria-labelledby={titleId}>
           <thead>
             <tr>
-              <td />
+              <td className="heatmap-corner" />
               {order.map((id, j) => (
                 <th key={id} scope="col" title={copy.name(id)}>
                   {j + 1}
@@ -60,7 +64,9 @@ export function Heatmap({ selected, onSelect }: Props) {
             {order.map((a, i) => (
               <tr key={a}>
                 <th scope="row">
-                  <span className="heatmap-index">{i + 1}</span> {copy.name(a)}
+                  <span className="heatmap-label">
+                    <span className="heatmap-index">{i + 1}</span> {copy.name(a)}
+                  </span>
                 </th>
                 {order.map((b, j) => {
                   const score = at(a, b)

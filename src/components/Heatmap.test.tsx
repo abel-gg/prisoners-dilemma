@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { Heatmap } from './Heatmap'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { SimulationProvider, useSimulation } from '../simulation/SimulationProvider'
+import { es } from '../content/es'
 
 function Harness() {
   const { result } = useSimulation()
@@ -49,4 +50,12 @@ test('arrow keys move the selection between cells', async () => {
 test('selecting a cell with the keyboard keeps screen names readable', () => {
   setup()
   expect(screen.getAllByRole('button').length).toBe(225)
+})
+
+test('the map keeps its title in view when the cells scroll sideways', () => {
+  setup()
+  const table = screen.getByRole('table', { name: es.simulation.heatmap.title })
+  const title = screen.getByText(es.simulation.heatmap.title)
+  expect(table.closest('.heatmap-scroll')).not.toBeNull()
+  expect(title.closest('.heatmap-scroll')).toBeNull()
 })

@@ -47,6 +47,11 @@ h3 {
   white-space: nowrap;
 }
 
+/* Two-word headings such as «Puesto 1980» may wrap, so the names keep the room. */
+.data-table thead th.num {
+  white-space: normal;
+}
+
 .data-table .is-muted {
   color: var(--muted);
 }
@@ -354,7 +359,8 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.heatmap-table caption {
+.heatmap-title {
+  margin: 0;
   text-align: left;
   font: 700 18px/1.3 var(--display);
   padding-bottom: 10px;
@@ -799,4 +805,39 @@ h3 {
   display: grid;
   gap: 2px;
   margin: 20px 0 0;
+}
+
+@media (max-width: 600px) {
+  .data-table {
+    font-size: 14px;
+  }
+  .data-table th,
+  .data-table td {
+    padding-right: 8px;
+  }
+
+  /* The map is wider than a phone: names stay pinned while the cells scroll under them. */
+  .heatmap-table tbody th,
+  .heatmap-corner {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--ground);
+    box-shadow: -2px 0 0 var(--ground), 2px 0 0 var(--ground);
+  }
+  .heatmap-table tbody th {
+    font-size: 11px;
+    padding-right: 6px;
+  }
+  .heatmap-label {
+    display: block;
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .heat-cell {
+    min-width: 30px;
+    height: 28px;
+    font-size: 10px;
+  }
 }
