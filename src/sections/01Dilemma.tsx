@@ -5,9 +5,8 @@ import { Section } from './Section'
 
 export function DilemmaSection() {
   return (
-    <Section id="dilemma">
+    <Section id="dilemma" aside={<PlayRound />}>
       <Prose paragraphs={useCopy().dilemma.paragraphs} />
-      <PlayRound />
     </Section>
   )
 }

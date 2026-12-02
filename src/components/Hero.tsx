@@ -14,8 +14,10 @@ export function Hero() {
       <div className="hero-matrix">
         <PayoffMatrix />
       </div>
-      <div className="hero-text">
+      <div className="hero-top">
         <LanguageToggle />
+      </div>
+      <div className="hero-text">
         <h1>{copy.page.title}</h1>
         <p className="hero-dek">{copy.page.dek}</p>
         <p className="hero-legend">{copy.matrix.legend}</p>

@@ -10,7 +10,7 @@ import { PayoffMatrix } from './PayoffMatrix'
 /** None of the offered opponents reads the match length; it only has to exceed any real game. */
 const OPEN_ENDED_LENGTH = 10_000
 /** Tape slots before it starts scrolling with the game. */
-const TAPE_SLOTS = 40
+const TAPE_SLOTS = 30
 
 export function PlayRound() {
   const copy = useCopy()
@@ -65,84 +65,84 @@ export function PlayRound() {
       <h3 className="play-title">{ui.title}</h3>
       <p className="play-intro">{ui.intro}</p>
 
-      <div className="play-grid">
-        <div className="play-controls">
-          <label className="play-opponent">
-            <span>{ui.opponentLabel}</span>
-            <select value={opponentId} onChange={(e) => reset(e.target.value)}>
-              {ui.opponents.map((id) => (
-                <option key={id} value={id}>
-                  {copy.name(id)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="play-moves">
-            <button className="move-btn move-btn-C" onClick={() => play('C')} disabled={finished}>
-              {ui.cooperate}
-            </button>
-            <button className="move-btn move-btn-D" onClick={() => play('D')} disabled={finished}>
-              {ui.defect}
-            </button>
+      <label className="field">
+        <span className="field-label">{ui.opponentLabel}</span>
+        <select className="control" value={opponentId} onChange={(e) => reset(e.target.value)}>
+          {ui.opponents.map((id) => (
+            <option key={id} value={id}>
+              {copy.name(id)}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <div className="play-moves">
+        <button className="btn btn-move" onClick={() => play('C')} disabled={finished}>
+          <span className="chip chip-C" aria-hidden="true" />
+          {ui.cooperate}
+        </button>
+        <button className="btn btn-move" onClick={() => play('D')} disabled={finished}>
+          <span className="chip chip-D" aria-hidden="true" />
+          {ui.defect}
+        </button>
+      </div>
+
+      <div className="play-status">
+        <dl className="play-score">
+          <div>
+            <dt>{ui.you}</dt>
+            <dd data-testid="score-you">{you}</dd>
           </div>
-          {finished ? (
-            <button className="text-btn" onClick={() => reset()}>
-              {ui.restart}
-            </button>
-          ) : (
-            <button
-              className="text-btn"
-              onClick={() => setFinished(true)}
-              disabled={yours.length === 0}
-            >
-              {ui.finish}
-            </button>
-          )}
-        </div>
-
-        <div className="play-board">
-          <dl className="play-score">
-            <div>
-              <dt>{ui.you}</dt>
-              <dd data-testid="score-you">{you}</dd>
-            </div>
-            <div>
-              <dt>{copy.name(opponentId)}</dt>
-              <dd data-testid="score-opponent">{them}</dd>
-            </div>
-            <div>
-              <dt>{ui.round}</dt>
-              <dd>{yours.length}</dd>
-            </div>
-          </dl>
-
-          {yours.length === 0 ? (
-            <p className="play-empty">{ui.empty}</p>
-          ) : (
-            <DuelTape
-              ariaLabel={ui.historyLabel}
-              slots={TAPE_SLOTS}
-              rows={[
-                { label: ui.you, moves: yours.slice(visible) },
-                {
-                  label: copy.name(opponentId),
-                  moves: theirs.slice(visible),
-                  testId: 'opponent-move',
-                },
-              ]}
-            />
-          )}
-
-          <div className="play-matrix">
-            <PayoffMatrix size="small" highlight={last} />
+          <div>
+            <dt>{copy.name(opponentId)}</dt>
+            <dd data-testid="score-opponent">{them}</dd>
           </div>
+          <div>
+            <dt>{ui.round}</dt>
+            <dd>{yours.length}</dd>
+          </div>
+        </dl>
+        <PayoffMatrix size="small" highlight={last} />
+      </div>
 
-          {finished && (
-            <p className="play-summary" role="status">
-              {ui.summary(yours.length, you, them, yours.length * AXELROD_PAYOFFS.R)}
-            </p>
-          )}
-        </div>
+      <div className="play-tape">
+        {yours.length === 0 ? (
+          <p className="play-empty">{ui.empty}</p>
+        ) : (
+          <DuelTape
+            ariaLabel={ui.historyLabel}
+            slots={TAPE_SLOTS}
+            rows={[
+              { label: ui.you, moves: yours.slice(visible) },
+              {
+                label: copy.name(opponentId),
+                moves: theirs.slice(visible),
+                testId: 'opponent-move',
+              },
+            ]}
+          />
+        )}
+      </div>
+
+      <div className="play-footer">
+        {finished ? (
+          <button className="btn btn-quiet" onClick={() => reset()}>
+            {ui.restart}
+          </button>
+        ) : (
+          <button
+            className="btn btn-quiet"
+            onClick={() => setFinished(true)}
+            disabled={yours.length === 0}
+          >
+            {ui.finish}
+          </button>
+        )}
+        {finished && (
+          <p className="play-summary" role="status">
+            {ui.summary(yours.length, you, them, yours.length * AXELROD_PAYOFFS.R)}
+          </p>
+        )}
       </div>
     </div>
   )

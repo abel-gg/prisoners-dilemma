@@ -81,25 +81,6 @@
   outline-offset: -7px;
 }
 
-/* Language toggle */
-.lang {
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.lang button {
-  background: none;
-  border: 1px solid transparent;
-  padding: 4px 8px;
-  font: 700 13px/1 var(--display);
-  letter-spacing: 0.02em;
-}
-
-.lang button[aria-pressed='true'] {
-  border-color: var(--line);
-}
-
 /* Duel tape: one stripe per move. */
 .tape {
   --tape-label: 96px;
@@ -136,130 +117,6 @@
   background: var(--defect);
 }
 
-/* Play */
-.play {
-  margin-top: 56px;
-  border-top: 6px solid var(--line);
-  padding-top: 20px;
-}
-
-.play-title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.play-intro {
-  max-width: 56ch;
-  margin: 0 0 28px;
-}
-
-.play-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-}
-
-.play-controls {
-  display: grid;
-  gap: 16px;
-}
-
-.play-opponent {
-  display: grid;
-  gap: 6px;
-  font: 600 13px/1.2 var(--display);
-}
-
-.play-opponent select {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  background: var(--ground);
-}
-
-.play-moves {
-  display: grid;
-  gap: 6px;
-}
-
-.move-btn {
-  border: 0;
-  padding: 18px 16px;
-  text-align: left;
-  font: 700 20px/1 var(--display);
-  letter-spacing: -0.02em;
-  transition: transform 80ms ease;
-}
-
-.move-btn:active:not(:disabled) {
-  transform: translateY(2px);
-}
-
-.move-btn-C {
-  background: var(--coop);
-  color: var(--on-coop);
-}
-
-.move-btn-D {
-  background: var(--defect);
-  color: var(--on-defect);
-}
-
-.text-btn {
-  justify-self: start;
-  background: none;
-  border: 0;
-  padding: 4px 0;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.play-board {
-  display: grid;
-  gap: 20px;
-}
-
-.play-score {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 40px;
-  margin: 0;
-}
-
-.play-score dt {
-  font: 600 13px/1.2 var(--display);
-  color: var(--muted);
-}
-
-.play-score dd {
-  margin: 0;
-  font: 800 48px/1 var(--display);
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.play-empty {
-  color: var(--muted);
-  margin: 0;
-}
-
-.play-summary {
-  font-size: 18px;
-  line-height: 1.45;
-  max-width: 52ch;
-  margin: 0;
-}
-
-@media (max-width: 640px) {
-  .play-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .play-moves {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 /* Sources */
 .source {
   font-size: 13px;
@@ -269,4 +126,231 @@
 
 .source .unverified {
   color: var(--defect);
+}
+
+/*
+  Controls. Anything clickable has an ink outline and an offset shadow that
+  collapses when pressed; colour fields elsewhere on the page are never clickable.
+*/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 2px solid var(--line);
+  background: var(--ground);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--line);
+  font: 600 16px/1.1 var(--display);
+  letter-spacing: -0.01em;
+  transition:
+    transform 60ms ease,
+    box-shadow 60ms ease,
+    background-color 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--field);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--line);
+}
+
+.btn:disabled {
+  box-shadow: none;
+  opacity: 0.35;
+}
+
+.btn-quiet {
+  border-width: 1px;
+  box-shadow: 2px 2px 0 var(--line);
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.btn-quiet:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+.chip {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.chip-C {
+  background: var(--coop);
+}
+
+.chip-D {
+  background: var(--defect);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field-label {
+  font: 600 13px/1.2 var(--display);
+}
+
+.control {
+  appearance: none;
+  width: 100%;
+  padding: 10px 40px 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 55%,
+    calc(100% - 14px) 55%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.control:hover {
+  background-color: var(--field);
+}
+
+/* Language toggle: a segmented control. */
+.lang {
+  display: inline-flex;
+  border: 2px solid var(--line);
+}
+
+.lang button {
+  background: var(--ground);
+  border: 0;
+  padding: 6px 10px;
+  font: 700 13px/1 var(--display);
+  letter-spacing: 0.02em;
+}
+
+.lang button:hover {
+  background: var(--field);
+}
+
+.lang button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+/* Navigation links read as links. */
+.hero-nav a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.hero-nav a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Play: a tool panel with a fine ink edge. */
+.play {
+  border: 1px solid var(--line);
+  padding: clamp(18px, 2vw, 28px);
+  display: grid;
+  gap: 18px;
+}
+
+.play-title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.play-intro {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: -10px 0 0;
+}
+
+.play-moves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.play-moves .btn {
+  justify-content: flex-start;
+  padding: 14px 16px;
+  font-size: 18px;
+}
+
+.play-status {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.play-score {
+  display: flex;
+  gap: 4px 28px;
+  margin: 0;
+}
+
+.play-score dt {
+  font: 600 13px/1.2 var(--display);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.play-score dd {
+  margin: 0;
+  font: 800 44px/1 var(--display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.play-tape {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+}
+
+.play-tape .tape {
+  width: 100%;
+  --tape-label: 84px;
+}
+
+.play-empty {
+  color: var(--muted);
+  margin: 0;
+}
+
+.play-footer {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.play-summary {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.matrix-small {
+  width: 132px;
+}
+
+.matrix-small .q-score {
+  font-size: 20px;
+}
+
+.matrix-small .q {
+  padding: 6px 8px;
+}
+
+.matrix-small .q-symbol {
+  display: none;
 }
