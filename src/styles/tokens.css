@@ -15,10 +15,12 @@
   --line: light-dark(#0d0d0d, #f1efe9);
   --soft-line: light-dark(#cfcbbf, #3a3833);
 
-  --coop: light-dark(#1d3fd8, #4a68ff);
+  --coop: light-dark(#1d3fd8, #4563fa);
   --on-coop: #ffffff;
   --defect: light-dark(#ff4a1c, #ff5a2e);
   --on-defect: #0d0d0d;
+  /* The vermilion is a field colour; text in that hue needs a deeper shade to stay readable. */
+  --defect-text: light-dark(#b8300c, #ff6a42);
 
   --gutter: max(5vw, 16px);
   --max: 1320px;

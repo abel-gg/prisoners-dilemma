@@ -253,7 +253,7 @@
 }
 
 .source .unverified {
-  color: var(--defect);
+  color: var(--defect-text);
 }
 
 /*

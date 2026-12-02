@@ -291,7 +291,7 @@ h3 {
 }
 
 .sim-warning {
-  color: var(--defect);
+  color: var(--defect-text);
   font-weight: 600;
   margin: 0;
 }
