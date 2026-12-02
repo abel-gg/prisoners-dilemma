@@ -112,6 +112,7 @@ export function PlayRound() {
           <DuelTape
             ariaLabel={ui.historyLabel}
             slots={TAPE_SLOTS}
+            firstMove={visible + 1}
             rows={[
               { label: ui.you, moves: yours.slice(visible) },
               {

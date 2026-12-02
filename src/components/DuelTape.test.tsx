@@ -1,0 +1,69 @@
+import { describe, expect, test } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { DuelTape, indexFromPointer } from './DuelTape'
+import { LocaleProvider } from '../i18n/LocaleProvider'
+import type { Action } from '../engine/types'
+
+describe('indexFromPointer', () => {
+  test('maps a horizontal position to a move slot', () => {
+    expect(indexFromPointer(0, 400, 200)).toBe(0)
+    expect(indexFromPointer(399.9, 400, 200)).toBe(199)
+    expect(indexFromPointer(201, 400, 200)).toBe(100)
+  })
+
+  test('clamps positions outside the strip', () => {
+    expect(indexFromPointer(-5, 400, 200)).toBe(0)
+    expect(indexFromPointer(500, 400, 200)).toBe(199)
+  })
+})
+
+const a: Action[] = ['C', 'C', 'D', 'D']
+const b: Action[] = ['C', 'D', 'C', 'D']
+
+function setup() {
+  const user = userEvent.setup()
+  render(
+    <LocaleProvider initial="es">
+      <DuelTape
+        ariaLabel="duelo"
+        rows={[
+          { label: 'Ana', moves: a },
+          { label: 'Bea', moves: b },
+        ]}
+      />
+    </LocaleProvider>,
+  )
+  return user
+}
+
+describe('DuelTape', () => {
+  test('labels the axis and marks the first and last move', () => {
+    setup()
+    expect(screen.getByText('Jugada')).toBeInTheDocument()
+    expect(screen.getByText('1')).toBeInTheDocument()
+    expect(screen.getByText('4')).toBeInTheDocument()
+  })
+
+  test('arrow keys walk through the moves and describe each one', async () => {
+    const user = setup()
+    await user.tab()
+    await user.keyboard('{ArrowRight}')
+    const tip = screen.getByRole('status')
+    expect(tip).toHaveTextContent('Jugada 1')
+    expect(tip).toHaveTextContent('Ana: coopera')
+    expect(tip).toHaveTextContent('Bea: coopera')
+    await user.keyboard('{ArrowRight}{ArrowRight}')
+    expect(tip).toHaveTextContent('Jugada 3')
+    expect(tip).toHaveTextContent('Ana: traiciona')
+    expect(tip).toHaveTextContent('5 · 0')
+    expect(tip).toHaveTextContent('8 · 8')
+  })
+
+  test('End jumps to the last move', async () => {
+    const user = setup()
+    await user.tab()
+    await user.keyboard('{End}')
+    expect(screen.getByRole('status')).toHaveTextContent('Jugada 4')
+  })
+})

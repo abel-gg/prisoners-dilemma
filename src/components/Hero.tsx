@@ -33,10 +33,6 @@ export function Hero() {
             { label: copy.name('joss'), moves: duel.joss },
           ]}
         />
-        <div className="hero-duel-axis" aria-hidden="true">
-          <span>{copy.heroDuel.start}</span>
-          <span>{copy.heroDuel.end}</span>
-        </div>
         <p className="hero-duel-caption">{copy.heroDuel.caption}</p>
       </figure>
       <nav className="hero-nav" aria-label={copy.page.navLabel}>

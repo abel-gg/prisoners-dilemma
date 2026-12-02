@@ -81,23 +81,19 @@
   margin-bottom: 1vh;
 }
 
-.hero-duel .tape-strip {
-  height: clamp(20px, 4.6vh, 52px);
+.hero-duel {
+  --tape-label: 96px;
 }
 
-.hero-duel-axis {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--muted);
-  margin: 4px 0 0 var(--tape-label);
+.hero-duel .tape {
+  --tape-h: clamp(20px, 4.6vh, 52px);
 }
 
 .hero-duel-caption {
   font-size: clamp(13px, 1.75vh, 15px);
   line-height: 1.45;
   max-width: 54ch;
-  margin: 0.8vh 0 0 var(--tape-label);
+  margin: 12px 0 0 var(--tape-label);
 }
 
 .hero-nav {
@@ -150,8 +146,8 @@
   .hero-duel {
     padding: 12px var(--gutter) 14px;
   }
-  .hero-duel .tape-strip {
-    height: 20px;
+  .hero-duel .tape {
+    --tape-h: 20px;
   }
   .hero-duel-caption {
     display: none;

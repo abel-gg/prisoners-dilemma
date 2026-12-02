@@ -49,6 +49,6 @@ describe('PlayRound', () => {
     await user.selectOptions(screen.getByLabelText(ui.opponentLabel), 'all-d')
     await user.click(screen.getByRole('button', { name: ui.cooperate }))
     await user.click(screen.getByRole('button', { name: ui.finish }))
-    expect(screen.getByRole('status')).toHaveTextContent(ui.summary(1, 0, 5, 3))
+    expect(screen.getByText(ui.summary(1, 0, 5, 3))).toBeInTheDocument()
   })
 })

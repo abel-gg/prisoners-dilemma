@@ -75,8 +75,15 @@ export const es = {
     title: 'Tit for Tat contra Joss, 200 jugadas',
     caption:
       'Joss traiciona por sorpresa. Tit for Tat responde y las represalias rebotan de uno a otro, hasta que otra sorpresa de Joss deja a los dos traicionando hasta el final.',
-    start: 'Jugada 1',
-    end: '200',
+  },
+
+  tape: {
+    move: 'Jugada',
+    cooperates: 'coopera',
+    defects: 'traiciona',
+    points: 'Puntos',
+    total: 'Acumulado',
+    hint: 'Pasa el ratón o usa las flechas para ver cada jugada',
   },
 
   dilemma: {

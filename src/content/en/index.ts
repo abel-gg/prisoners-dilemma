@@ -87,8 +87,15 @@ export const en: Copy = {
     title: 'Tit for Tat against Joss, 200 moves',
     caption:
       'Joss defects out of the blue. Tit for Tat hits back, and the retaliation bounces between them until another surprise from Joss leaves both defecting to the end.',
-    start: 'Move 1',
-    end: '200',
+  },
+
+  tape: {
+    move: 'Move',
+    cooperates: 'cooperates',
+    defects: 'defects',
+    points: 'Points',
+    total: 'Running total',
+    hint: 'Hover or use the arrow keys to inspect each move',
   },
 
   dilemma: {
