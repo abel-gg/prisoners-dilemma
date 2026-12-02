@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light dark;
+
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace;
+
+  --bg: #fbfaf7;
+  --bg-raised: #ffffff;
+  --fg: #1c1c1a;
+  --muted: #5d5b55;
+  --rule: #dcd8cf;
+  --rule-strong: #b9b4a8;
+  --link: #1f4f7a;
+  --focus: #1f4f7a;
+
+  /* Cooperar y traicionar: los dos únicos colores con significado. */
+  --coop: #2c6a55;
+  --coop-soft: #e2eee8;
+  --defect: #a3412d;
+  --defect-soft: #f4e0da;
+
+  --measure: 42rem;
+  --wide: 62rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --radius: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614;
+    --bg-raised: #1e1e1b;
+    --fg: #e8e5de;
+    --muted: #a39f95;
+    --rule: #34322d;
+    --rule-strong: #4d4a43;
+    --link: #8db8de;
+    --focus: #8db8de;
+
+    --coop: #6db398;
+    --coop-soft: #1f3a30;
+    --defect: #e08a72;
+    --defect-soft: #45261e;
+  }
+}
