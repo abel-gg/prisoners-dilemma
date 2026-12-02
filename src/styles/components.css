@@ -77,9 +77,40 @@
   display: none;
 }
 
+/* The last result stays in full colour; the other outcomes empty out. */
+.matrix-small .q {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.matrix-small.has-active .q:not(.is-active) {
+  background: var(--ground);
+  color: var(--soft-line);
+}
+
+/* The neutral outcomes switch to ink when they are the result, so they stand out too. */
+.matrix-small .q-CD.is-active,
+.matrix-small .q-DC.is-active {
+  background: var(--ink);
+  color: var(--ground);
+}
+
 .matrix-small .q.is-active {
-  outline: 3px solid var(--ground);
-  outline-offset: -7px;
+  z-index: 1;
+  animation: cell-pop 320ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+@keyframes cell-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* Duel tape: one stripe per move, inspectable by pointer or keyboard. */

@@ -102,7 +102,7 @@ export function PlayRound() {
             <dd>{yours.length}</dd>
           </div>
         </dl>
-        <PayoffMatrix size="small" highlight={last} />
+        <PayoffMatrix size="small" highlight={last} pulseKey={yours.length} />
       </div>
 
       <div className="play-tape">

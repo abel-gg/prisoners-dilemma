@@ -14,21 +14,25 @@ interface Props {
   /** Cell to highlight: [your move, opponent's move]. */
   highlight?: [Action, Action]
   size?: 'poster' | 'small'
+  /** Changes on every move, so the highlight animation replays even if the result repeats. */
+  pulseKey?: number
 }
 
 /** The 2×2 payoff matrix drawn as four colour fields. */
-export function PayoffMatrix({ highlight, size = 'poster' }: Props) {
+export function PayoffMatrix({ highlight, size = 'poster', pulseKey = 0 }: Props) {
   const copy = useCopy().matrix
   return (
-    <div className={`matrix matrix-${size}`} role="list">
+    <div className={`matrix matrix-${size}${highlight ? ' has-active' : ''}`} role="list">
       {CELLS.map(([mine, theirs]) => {
         const key = `${mine}${theirs}` as keyof typeof SYMBOL
         const [a, b] = score(mine, theirs)
         const active = highlight && highlight[0] === mine && highlight[1] === theirs
         return (
           <div
-            key={key}
+            // Remounting the current cell restarts its animation on every move.
+            key={active ? `${key}-${pulseKey}` : key}
             role="listitem"
+            aria-current={active ? 'true' : undefined}
             className={`q q-${key}${active ? ' is-active' : ''}`}
             aria-label={copy.cellLabel(copy.quadrants[key], a, b)}
           >
