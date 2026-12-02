@@ -1,5 +1,6 @@
 import type { Observation } from '../../engine/observations'
 import type { SectionId } from '../../sections/sections'
+import { article } from './article'
 import { strategies } from './strategies'
 
 const NUMBER_LOCALE = 'es-ES'
@@ -24,8 +25,14 @@ const ordinal = (n: number) => ORDINALS[n - 1] ?? `${n}.ª`
 export const es = {
   numberLocale: NUMBER_LOCALE,
   number,
+  fixed: (x: number) =>
+    x.toLocaleString(NUMBER_LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   name,
   strategies,
+  ...article,
+  list: (items: string[]) =>
+    new Intl.ListFormat('es-ES', { style: 'long', type: 'conjunction' }).format(items),
+  details: 'Detalles',
 
   meta: {
     description:

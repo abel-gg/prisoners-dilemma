@@ -7,10 +7,12 @@ interface Props {
   children: ReactNode
   /** Companion shown beside the text on wide screens (an interactive, a figure). */
   aside?: ReactNode
+  /** Full-width content below the text, for figures that need the whole band. */
+  figure?: ReactNode
   tone?: 'plain' | 'field' | 'ink'
 }
 
-export function Section({ id, children, aside, tone = 'plain' }: Props) {
+export function Section({ id, children, aside, figure, tone = 'plain' }: Props) {
   const anchor = anchorOf(id)
   return (
     <section id={anchor} className={`band band-${tone}`} aria-labelledby={`${anchor}-title`}>
@@ -22,6 +24,7 @@ export function Section({ id, children, aside, tone = 'plain' }: Props) {
           <div className="band-text">{children}</div>
           {aside && <div className="band-aside">{aside}</div>}
         </div>
+        {figure && <div className="band-figure">{figure}</div>}
       </div>
     </section>
   )

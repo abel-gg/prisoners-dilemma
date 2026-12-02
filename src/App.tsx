@@ -1,5 +1,6 @@
 import { Hero } from './components/Hero'
 import { useCopy } from './i18n/LocaleProvider'
+import { SimulationProvider } from './simulation/SimulationProvider'
 import { DilemmaSection } from './sections/01Dilemma'
 import { TournamentSection } from './sections/02Tournament'
 import { StrategiesSection } from './sections/03Strategies'
@@ -15,14 +16,16 @@ export default function App() {
     <>
       <Hero />
       <main>
-        <DilemmaSection />
-        <TournamentSection />
-        <StrategiesSection />
-        <SimulationSection />
-        <AnalysisSection />
-        <EvolutionSection />
-        <SecondTournamentSection />
-        <SourcesSection />
+        <SimulationProvider>
+          <DilemmaSection />
+          <TournamentSection />
+          <StrategiesSection />
+          <SimulationSection />
+          <AnalysisSection />
+          <EvolutionSection />
+          <SecondTournamentSection />
+          <SourcesSection />
+        </SimulationProvider>
       </main>
       <footer className="site-footer">
         <p>{copy.page.footer}</p>

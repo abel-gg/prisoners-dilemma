@@ -1,6 +1,7 @@
 import type { Observation } from '../../engine/observations'
 import type { SectionId } from '../../sections/sections'
 import type { Copy } from '../es'
+import { article } from './article'
 import { strategies } from './strategies'
 
 const NUMBER_LOCALE = 'en-GB'
@@ -36,8 +37,14 @@ const ordinal = (n: number) => {
 export const en: Copy = {
   numberLocale: NUMBER_LOCALE,
   number,
+  fixed: (x: number) =>
+    x.toLocaleString(NUMBER_LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
   name,
   strategies,
+  ...article,
+  list: (items: string[]) =>
+    new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(items),
+  details: 'Details',
 
   meta: {
     description:
