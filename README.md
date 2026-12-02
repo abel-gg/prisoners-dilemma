@@ -66,3 +66,7 @@ All randomness goes through a seeded generator, and each match’s seed depends 
 - Dawkins, R. (1989). *The Selfish Gene*, 2nd ed., chapter 12.
 - Rapoport, A., Seale, D. A., & Colman, A. M. (2015). Is Tit-for-Tat the Answer? *PLOS ONE*, 10(7), e0134128.
 - The Axelrod project developers. [Axelrod-Python](https://github.com/Axelrod-Python/Axelrod).
+
+## License
+
+[MIT](LICENSE)

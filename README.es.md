@@ -66,3 +66,7 @@ Todo el azar pasa por un generador con semilla, y la semilla de cada duelo depen
 - Dawkins, R. (1989). *The Selfish Gene*, 2.ª ed., capítulo 12.
 - Rapoport, A., Seale, D. A. y Colman, A. M. (2015). Is Tit-for-Tat the Answer? *PLOS ONE*, 10(7), e0134128.
 - The Axelrod project developers. [Axelrod-Python](https://github.com/Axelrod-Python/Axelrod).
+
+## Licencia
+
+[MIT](LICENSE)
