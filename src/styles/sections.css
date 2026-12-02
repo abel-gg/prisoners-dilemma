@@ -823,7 +823,9 @@ h3 {
     left: 0;
     z-index: 1;
     background: var(--ground);
-    box-shadow: -2px 0 0 var(--ground), 2px 0 0 var(--ground);
+    box-shadow:
+      -2px 0 0 var(--ground),
+      2px 0 0 var(--ground);
   }
   .heatmap-table tbody th {
     font-size: 11px;
