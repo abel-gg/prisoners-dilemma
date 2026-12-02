@@ -67,14 +67,15 @@ export const article: typeof es = {
       rank: 'Rank',
       strategy: 'Strategy',
       score: 'Points',
-      published: '1980',
+      publishedRank: '1980 rank',
+      publishedScore: '1980 points',
       notOriginal:
         'These are not the 1980 settings, so the published column is only a rough guide.',
     },
     heatmap: {
       title: 'Every match',
       caption:
-        'Average points per match for the row against the column. Blue above 450, red below 300.',
+        'Each cell: average points per match for the row against the column. The colour follows points per move: blue above 2.25 (450 in a 200-move match), red below 1.5 (300).',
       cellLabel: (a: string, b: string, score: string) => `${a} against ${b}: ${score} points`,
     },
     duel: {

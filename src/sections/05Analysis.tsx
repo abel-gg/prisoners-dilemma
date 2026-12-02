@@ -2,7 +2,8 @@ import { Prose } from '../components/Prose'
 import { duelRecord } from '../engine/duels'
 import { deriveObservations } from '../engine/observations'
 import { useCopy } from '../i18n/LocaleProvider'
-import { useSimulation } from '../simulation/SimulationProvider'
+import { MIN_STRATEGIES, useSimulation } from '../simulation/SimulationProvider'
+import { SOURCES } from '../data/historical'
 import { Section } from './Section'
 
 const WOULD_HAVE_WON = ['tit-for-two-tats', 'revised-downing']
@@ -14,11 +15,13 @@ function LivePanel() {
   const top = result.ranking[0].score
   const hasExtras = WOULD_HAVE_WON.every((id) => result.ids.includes(id))
   const tft = result.ids.includes('tit-for-tat') ? duelRecord(result, 'tit-for-tat') : null
+  const withoutExtras = result.ids.filter((id) => !WOULD_HAVE_WON.includes(id))
+  const canRemove = withoutExtras.length >= MIN_STRATEGIES
 
   const toggleExtras = () =>
     run({
       strategyIds: hasExtras
-        ? result.ids.filter((id) => !WOULD_HAVE_WON.includes(id))
+        ? withoutExtras
         : [...result.ids, ...WOULD_HAVE_WON.filter((id) => !result.ids.includes(id))],
     })
 
@@ -52,7 +55,12 @@ function LivePanel() {
           <li key={o.kind}>{copy.observation(o)}</li>
         ))}
       </ul>
-      <button type="button" className="btn" onClick={toggleExtras}>
+      <button
+        type="button"
+        className="btn"
+        onClick={toggleExtras}
+        disabled={hasExtras && !canRemove}
+      >
         {hasExtras ? ui.removeExtras : ui.addExtras}
       </button>
     </div>
@@ -61,7 +69,11 @@ function LivePanel() {
 
 export function AnalysisSection() {
   return (
-    <Section id="analysis" aside={<LivePanel />}>
+    <Section
+      id="analysis"
+      aside={<LivePanel />}
+      sources={[SOURCES.axelrod1980a, SOURCES.axelrod1984, SOURCES.dawkins1989]}
+    >
       <Prose paragraphs={useCopy().analysis.paragraphs} />
     </Section>
   )

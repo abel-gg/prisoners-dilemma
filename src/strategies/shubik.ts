@@ -1,7 +1,7 @@
 import type { StrategyDef } from '../engine/types'
 
 export const shubik: StrategyDef = {
-  meta: { id: 'shubik', fidelity: 'documented', tournament: 'first' },
+  meta: { id: 'shubik', fidelity: 'reconstructed', tournament: 'first' },
   create: () => {
     let retaliating = false
     let retaliationLength = 0

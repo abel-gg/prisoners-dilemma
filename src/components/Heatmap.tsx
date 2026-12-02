@@ -3,8 +3,8 @@ import { useCopy } from '../i18n/LocaleProvider'
 import { heatColor } from './heatColor'
 import { useSimulation } from '../simulation/SimulationProvider'
 
-function cellStyle(score: number): CSSProperties {
-  const { hue, mix } = heatColor(score)
+function cellStyle(score: number, rounds: number): CSSProperties {
+  const { hue, mix } = heatColor(score, rounds)
   if (hue === 'none') return { background: 'var(--field)' }
   return { background: `color-mix(in oklab, var(--${hue}) ${mix}%, var(--field))` }
 }
@@ -76,8 +76,8 @@ export function Heatmap({ selected, onSelect }: Props) {
                         type="button"
                         tabIndex={active ? 0 : -1}
                         onKeyDown={(e) => onKeyDown(e, i, j)}
-                        className={`heat-cell${heatColor(score).lightText ? ' is-strong' : ''}${active ? ' is-active' : ''}`}
-                        style={cellStyle(score)}
+                        className={`heat-cell${heatColor(score, result.params.rounds).lightText ? ' is-strong' : ''}${active ? ' is-active' : ''}`}
+                        style={cellStyle(score, result.params.rounds)}
                         aria-label={label}
                         aria-pressed={active}
                         title={label}

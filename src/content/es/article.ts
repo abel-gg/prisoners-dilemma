@@ -66,14 +66,15 @@ export const article = {
       rank: 'Puesto',
       strategy: 'Estrategia',
       score: 'Puntos',
-      published: '1980',
+      publishedRank: 'Puesto 1980',
+      publishedScore: 'Puntos 1980',
       notOriginal:
         'Los parámetros no son los de 1980, así que la columna publicada solo sirve de orientación.',
     },
     heatmap: {
       title: 'Todos los duelos',
       caption:
-        'Puntos medios por duelo de la fila contra la columna. Azul, por encima de 450; rojo, por debajo de 300.',
+        'Cada casilla: puntos medios por duelo de la fila contra la columna. El color depende de los puntos por jugada: azul por encima de 2,25 (450 en un duelo de 200 jugadas) y rojo por debajo de 1,5 (300).',
       cellLabel: (a: string, b: string, score: string) => `${a} contra ${b}: ${score} puntos`,
     },
     duel: {

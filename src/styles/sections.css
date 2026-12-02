@@ -794,3 +794,9 @@ h3 {
 .eco-table tr.is-focus td {
   background: var(--field);
 }
+
+.band-sources {
+  display: grid;
+  gap: 2px;
+  margin: 20px 0 0;
+}

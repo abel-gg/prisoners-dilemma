@@ -5,7 +5,7 @@ import { withFinalDefections } from './final'
 const ALPHA = 0.05
 
 export const steinRapoport: StrategyDef = {
-  meta: { id: 'stein-rapoport', fidelity: 'documented', tournament: 'first' },
+  meta: { id: 'stein-rapoport', fidelity: 'reconstructed', tournament: 'first' },
   create: () => {
     let opponentIsRandom = false
     return withFinalDefections(2, {

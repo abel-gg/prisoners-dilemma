@@ -25,7 +25,10 @@ export function RankingTable() {
               {ui.score}
             </th>
             <th scope="col" className="num">
-              {ui.published}
+              {ui.publishedRank}
+            </th>
+            <th scope="col" className="num">
+              {ui.publishedScore}
             </th>
           </tr>
         </thead>
@@ -47,6 +50,7 @@ export function RankingTable() {
                 </td>
                 <td className="num">{copy.fixed(e.score)}</td>
                 <td className={`num${original ? '' : ' is-muted'}`}>{pub?.rank ?? '—'}</td>
+                <td className={`num${original ? '' : ' is-muted'}`}>{pub?.score ?? '—'}</td>
               </tr>
             )
           })}

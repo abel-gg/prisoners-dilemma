@@ -56,7 +56,7 @@ export const en: Copy = {
   page: {
     documentTitle: 'The Prisoner’s Dilemma and Axelrod’s tournament',
     title: 'The Prisoner’s Dilemma',
-    dek: 'If both cooperate, both do well. But defecting pays more, whatever the other player does. In 1980 Robert Axelrod asked fourteen experts for a program to play this two hundred times against each of the others. The simplest one won.',
+    dek: 'If both cooperate, both do well. But defecting pays more, whatever the other player does. Robert Axelrod invited experts to send a program that would play this two hundred times against each of the others. Fourteen replied, and the simplest one won.',
     languageLabel: 'Language',
     theme: { label: 'Theme', light: 'Light', dark: 'Dark' },
     navLabel: 'Sections',
@@ -100,7 +100,7 @@ export const en: Copy = {
   heroDuel: {
     title: 'Tit for Tat against Joss, 200 moves',
     caption:
-      'Joss defects out of the blue. Tit for Tat hits back, and the retaliation bounces between them until another surprise from Joss leaves both defecting to the end.',
+      'One sample game. Joss defects out of the blue, Tit for Tat hits back, and the retaliation bounces between them until another surprise from Joss leaves both defecting to the end.',
   },
 
   tape: {

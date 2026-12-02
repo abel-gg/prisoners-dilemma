@@ -6,6 +6,7 @@ import { RankingTable } from '../components/RankingTable'
 import { SimulationControls } from '../components/SimulationControls'
 import { useCopy } from '../i18n/LocaleProvider'
 import { useSimulation } from '../simulation/SimulationProvider'
+import { SOURCES } from '../data/historical'
 import { Section } from './Section'
 
 function SelectedDuel({ pair }: { pair: [string, string] }) {
@@ -43,6 +44,7 @@ export function SimulationSection() {
   return (
     <Section
       id="simulation"
+      sources={[SOURCES.axelrodPythonFirst, SOURCES.knight2019]}
       aside={<SimulationControls />}
       figure={
         <div className="sim-results">

@@ -14,6 +14,8 @@ interface SimulationContextValue {
   reset(): void
 }
 
+export const MIN_STRATEGIES = 2
+
 const SimulationContext = createContext<SimulationContextValue | null>(null)
 
 /** One tournament result shared by the simulation, analysis and evolution sections. */
@@ -23,8 +25,12 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       result,
-      run: (next: Partial<Record<keyof TournamentParams, unknown>>) =>
-        setParams(normalizeParams({ ...params, ...next })),
+      run: (next: Partial<Record<keyof TournamentParams, unknown>>) => {
+        const normalized = normalizeParams({ ...params, ...next })
+        // A tournament needs two entrants; keep the current result rather than fail.
+        if (normalized.strategyIds.length < MIN_STRATEGIES) return
+        setParams(normalized)
+      },
       reset: () => setParams(DEFAULT_PARAMS),
     }),
     [result, params],

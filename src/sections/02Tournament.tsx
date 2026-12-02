@@ -29,7 +29,11 @@ function SetupTable() {
 
 export function TournamentSection() {
   return (
-    <Section id="tournament" aside={<SetupTable />}>
+    <Section
+      id="tournament"
+      aside={<SetupTable />}
+      sources={[SOURCES.axelrod1980a, SOURCES.axelrod1984]}
+    >
       <Prose paragraphs={useCopy().tournament.paragraphs} />
     </Section>
   )

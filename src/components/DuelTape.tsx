@@ -114,8 +114,8 @@ export function DuelTape({ rows, slots, firstMove = 1, ariaLabel }: Props) {
         onKeyDown={onKeyDown}
         onBlur={() => setActive(null)}
       >
-        {rows.map((row) => (
-          <div className="tape-strip" key={row.label}>
+        {rows.map((row, r) => (
+          <div className="tape-strip" key={r}>
             {row.moves.map((m, i) => (
               <i key={i} className={`stripe stripe-${m}`} data-move={m} data-testid={row.testId} />
             ))}
@@ -137,8 +137,8 @@ export function DuelTape({ rows, slots, firstMove = 1, ariaLabel }: Props) {
             <div className="tape-cursor" style={{ left: pos(active) }} aria-hidden="true" />
             <div className={`tape-tip${edge}`} style={{ left: pos(active) }} aria-hidden="true">
               <strong>{info.title}</strong>
-              {info.lines.map((line) => (
-                <span key={line}>{line}</span>
+              {info.lines.map((line, k) => (
+                <span key={k}>{line}</span>
               ))}
             </div>
           </>

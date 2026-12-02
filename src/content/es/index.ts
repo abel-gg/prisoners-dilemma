@@ -44,7 +44,7 @@ export const es = {
   page: {
     documentTitle: 'El dilema del prisionero y el torneo de Axelrod',
     title: 'El dilema del prisionero',
-    dek: 'Si los dos cooperan, ganan los dos. Pero traicionar paga más, haga lo que haga el otro. En 1980 Robert Axelrod pidió a catorce especialistas un programa que jugara a esto doscientas veces contra cada uno de los demás. Ganó el más simple.',
+    dek: 'Si los dos cooperan, ganan los dos. Pero traicionar paga más, haga lo que haga el otro. Robert Axelrod invitó a especialistas a enviar un programa que jugara a esto doscientas veces contra cada uno de los demás. Respondieron catorce y ganó el más simple.',
     languageLabel: 'Idioma',
     theme: { label: 'Tema', light: 'Claro', dark: 'Oscuro' },
     navLabel: 'Secciones',
@@ -88,7 +88,7 @@ export const es = {
   heroDuel: {
     title: 'Tit for Tat contra Joss, 200 jugadas',
     caption:
-      'Joss traiciona por sorpresa. Tit for Tat responde y las represalias rebotan de uno a otro, hasta que otra sorpresa de Joss deja a los dos traicionando hasta el final.',
+      'Una partida de ejemplo. Joss traiciona por sorpresa, Tit for Tat responde y las represalias rebotan de uno a otro hasta que otra sorpresa de Joss deja a los dos traicionando hasta el final.',
   },
 
   tape: {
