@@ -12,9 +12,9 @@
     'matrix text'
     'matrix duel'
     'matrix nav';
-  height: 100vh;
-  height: 100svh;
-  min-height: 560px;
+  /* Exactly one screen when the content fits; taller instead of clipping when it does not. */
+  min-height: max(100vh, 560px);
+  min-height: max(100svh, 560px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -50,14 +50,16 @@
   line-height: 0.95;
   letter-spacing: -0.04em;
   margin: 0 0 2.6vh;
-  max-width: 9ch;
+  max-width: 12ch;
+  text-wrap: balance;
 }
 
 .hero-dek {
   font-size: clamp(15px, min(1.45vw, 2.2vh), 20px);
   line-height: 1.45;
-  max-width: 34ch;
+  max-width: 36ch;
   margin: 0 0 1.4vh;
+  text-wrap: pretty;
 }
 
 .hero-legend {
@@ -109,7 +111,7 @@
   .hero {
     display: flex;
     flex-direction: column;
-    min-height: 520px;
+    min-height: max(100svh, 520px);
   }
   .hero-top {
     order: 0;

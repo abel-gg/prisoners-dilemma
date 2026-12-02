@@ -42,7 +42,7 @@ export const en: Copy = {
   page: {
     documentTitle: 'The Prisoner’s Dilemma and Axelrod’s tournament',
     title: 'The Prisoner’s Dilemma',
-    dek: 'If both cooperate, both do well. But defecting pays more, whatever the other player does. In 1980 Robert Axelrod asked fourteen experts for a program that would play this two hundred times in a row against each of the others, and the simplest one won.',
+    dek: 'If both cooperate, both do well. But defecting pays more, whatever the other player does. In 1980 Robert Axelrod asked fourteen experts for a program to play this two hundred times against each of the others. The simplest one won.',
     languageLabel: 'Language',
     navLabel: 'Sections',
     placeholder: 'This part is not written yet.',

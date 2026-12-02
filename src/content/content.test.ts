@@ -42,6 +42,21 @@ describe('locales', () => {
   })
 })
 
+describe('first screen copy', () => {
+  // The first screen is laid out to fit one viewport; both languages must take the same room.
+  test('the deck has a similar length in both languages', () => {
+    const ratio = en.page.dek.length / es.page.dek.length
+    expect(ratio).toBeGreaterThan(0.9)
+    expect(ratio).toBeLessThan(1.1)
+  })
+
+  test('the hero caption has a similar length in both languages', () => {
+    const ratio = en.heroDuel.caption.length / es.heroDuel.caption.length
+    expect(ratio).toBeGreaterThan(0.9)
+    expect(ratio).toBeLessThan(1.1)
+  })
+})
+
 describe('observations', () => {
   test('Spanish winner sentence uses a decimal comma', () => {
     expect(es.observation({ kind: 'winner', id: 'tit-for-tat', score: 509.66, nice: true })).toBe(
