@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { DuelTape, indexFromPointer } from './DuelTape'
 import { LocaleProvider } from '../i18n/LocaleProvider'
@@ -65,5 +65,13 @@ describe('DuelTape', () => {
     await user.tab()
     await user.keyboard('{End}')
     expect(screen.getByRole('status')).toHaveTextContent('Jugada 4')
+  })
+
+  test('a mouse click neither focuses nor selects the tape', () => {
+    setup()
+    const track = screen.getByRole('group')
+    const notPrevented = fireEvent.mouseDown(track)
+    expect(notPrevented).toBe(false)
+    expect(track).not.toHaveFocus()
   })
 })

@@ -112,6 +112,8 @@ export function DuelTape({ rows, slots, firstMove = 1, ariaLabel }: Props) {
         aria-label={`${ariaLabel}. ${copy.hint}`}
         tabIndex={0}
         onPointerMove={onPointerMove}
+        // The tape is inspected by hovering; a click must not focus or select it.
+        onMouseDown={(e) => e.preventDefault()}
         onPointerLeave={() => setActive(null)}
         onKeyDown={onKeyDown}
         onBlur={() => setActive(null)}
