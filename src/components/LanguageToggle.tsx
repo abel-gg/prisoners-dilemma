@@ -1,21 +1,30 @@
 import { useLocale } from '../i18n/LocaleProvider'
-import { LOCALES } from '../i18n/locale'
+import { LOCALES, STORAGE_KEY } from '../i18n/locale'
 
+/** Links between the language versions. The choice is remembered for the root redirect. */
 export function LanguageToggle() {
-  const { locale, setLocale, copy } = useLocale()
+  const { locale, copy } = useLocale()
+  const remember = (l: string) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, l)
+    } catch {
+      // Storage can be unavailable (private mode); the link still works.
+    }
+  }
   return (
-    <div className="segmented" role="group" aria-label={copy.page.languageLabel}>
+    <nav className="segmented" aria-label={copy.page.languageLabel}>
       {LOCALES.map((l) => (
-        <button
+        <a
           key={l}
-          type="button"
+          href={`../${l}/`}
+          hrefLang={l}
           lang={l}
-          aria-pressed={locale === l}
-          onClick={() => setLocale(l)}
+          aria-current={locale === l ? 'page' : undefined}
+          onClick={() => remember(l)}
         >
           {l.toUpperCase()}
-        </button>
+        </a>
       ))}
-    </div>
+    </nav>
   )
 }

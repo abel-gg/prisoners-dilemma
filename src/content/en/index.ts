@@ -39,6 +39,13 @@ export const en: Copy = {
   name,
   strategies,
 
+  meta: {
+    description:
+      'An interactive essay on the prisoner’s dilemma and Robert Axelrod’s 1980 tournament: the rules of the game, the fifteen strategies, a rerun of the tournament and its evolution.',
+    ogLocale: 'en_GB',
+    ogLocaleAlternate: 'es_ES',
+  },
+
   page: {
     documentTitle: 'The Prisoner’s Dilemma and Axelrod’s tournament',
     title: 'The Prisoner’s Dilemma',

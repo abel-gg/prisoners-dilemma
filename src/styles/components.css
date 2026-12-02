@@ -319,13 +319,19 @@
   background-color: var(--field);
 }
 
-/* Segmented controls: language and theme. */
+/* Segmented controls: language (links) and theme (buttons). */
+.segmented a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .segmented {
   display: inline-flex;
   border: 2px solid var(--line);
 }
 
-.segmented button {
+.segmented button,
+.segmented a {
   background: var(--ground);
   border: 0;
   padding: 6px 10px;
@@ -333,11 +339,13 @@
   letter-spacing: 0.02em;
 }
 
-.segmented button:hover {
+.segmented button:hover,
+.segmented a:hover {
   background: var(--field);
 }
 
-.segmented button[aria-pressed='true'] {
+.segmented button[aria-pressed='true'],
+.segmented a[aria-current='page'] {
   background: var(--ink);
   color: var(--ground);
 }

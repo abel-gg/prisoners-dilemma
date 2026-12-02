@@ -14,3 +14,9 @@ export function detectLocale(stored: string | null, browser: readonly string[]):
   if (browser.length === 0) return 'es'
   return browser[0].toLowerCase().startsWith('es') ? 'es' : 'en'
 }
+
+/** Language named by the URL (`/es/`, `/en/`, also under a sub-path), or null. */
+export function localeFromPath(pathname: string): Locale | null {
+  const segment = pathname.split('/').find(isLocale)
+  return segment ?? null
+}

@@ -10,7 +10,7 @@ const ui = es.play
 function setup() {
   const user = userEvent.setup()
   render(
-    <LocaleProvider initial="es">
+    <LocaleProvider locale="es">
       <PlayRound />
     </LocaleProvider>,
   )

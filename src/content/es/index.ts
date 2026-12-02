@@ -27,6 +27,13 @@ export const es = {
   name,
   strategies,
 
+  meta: {
+    description:
+      'Ensayo interactivo sobre el dilema del prisionero y el torneo de Robert Axelrod de 1980: las reglas del juego, las quince estrategias, una simulación del torneo y su evolución.',
+    ogLocale: 'es_ES',
+    ogLocaleAlternate: 'en_GB',
+  },
+
   page: {
     documentTitle: 'El dilema del prisionero y el torneo de Axelrod',
     title: 'El dilema del prisionero',

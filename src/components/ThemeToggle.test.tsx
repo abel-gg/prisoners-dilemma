@@ -9,7 +9,7 @@ test('switches the page theme and remembers it', async () => {
   const user = userEvent.setup()
   document.documentElement.dataset.theme = 'light'
   render(
-    <LocaleProvider initial="es">
+    <LocaleProvider locale="es">
       <ThemeToggle />
     </LocaleProvider>,
   )

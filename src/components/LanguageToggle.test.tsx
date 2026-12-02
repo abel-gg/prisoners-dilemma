@@ -2,23 +2,37 @@ import { expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { LanguageToggle } from './LanguageToggle'
-import { LocaleProvider, useCopy } from '../i18n/LocaleProvider'
+import { LocaleProvider } from '../i18n/LocaleProvider'
 
-function Title() {
-  return <h1>{useCopy().page.title}</h1>
-}
-
-test('switches the page language and the document language', async () => {
-  const user = userEvent.setup()
+test('links to each language version and marks the current one', () => {
   render(
-    <LocaleProvider initial="es">
+    <LocaleProvider locale="es">
       <LanguageToggle />
-      <Title />
     </LocaleProvider>,
   )
-  expect(screen.getByRole('heading')).toHaveTextContent('El dilema del prisionero')
-  await user.click(screen.getByRole('button', { name: 'EN' }))
-  expect(screen.getByRole('heading')).toHaveTextContent('The Prisoner’s Dilemma')
+  expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('aria-current', 'page')
+  expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '../en/')
+  expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('hreflang', 'en')
+})
+
+test('remembers the chosen language for the next visit', async () => {
+  const user = userEvent.setup()
+  render(
+    <LocaleProvider locale="es">
+      <LanguageToggle />
+    </LocaleProvider>,
+  )
+  const link = screen.getByRole('link', { name: 'EN' })
+  link.addEventListener('click', (e) => e.preventDefault())
+  await user.click(link)
+  expect(localStorage.getItem('locale')).toBe('en')
+})
+
+test('sets the document language', () => {
+  render(
+    <LocaleProvider locale="en">
+      <LanguageToggle />
+    </LocaleProvider>,
+  )
   expect(document.documentElement.lang).toBe('en')
-  expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true')
 })

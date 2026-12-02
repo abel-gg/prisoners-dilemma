@@ -24,7 +24,7 @@ const b: Action[] = ['C', 'D', 'C', 'D']
 function setup() {
   const user = userEvent.setup()
   render(
-    <LocaleProvider initial="es">
+    <LocaleProvider locale="es">
       <DuelTape
         ariaLabel="duelo"
         rows={[
