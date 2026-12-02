@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url'
 import { LOCALES } from '../src/i18n/locale'
 import { buildHead, buildRobots, buildRootPage, buildSitemap } from '../src/seo/head'
 
-const SITE_URL = process.env.SITE_URL ?? 'https://abel-gg.github.io/dilema-prisionero'
+const SITE_URL = process.env.SITE_URL ?? 'https://abel-gg.github.io/prisoners-dilemma'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = join(root, 'dist')

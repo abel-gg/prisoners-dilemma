@@ -61,6 +61,6 @@ describe('buildRobots', () => {
   })
 
   test('writes nothing under a sub-path, where crawlers never read robots.txt', () => {
-    expect(buildRobots('https://abel-gg.github.io/dilema-prisionero')).toBeNull()
+    expect(buildRobots('https://abel-gg.github.io/prisoners-dilemma')).toBeNull()
   })
 })

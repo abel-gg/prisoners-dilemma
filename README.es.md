@@ -38,7 +38,7 @@ npm run reproduce  # muestra la clasificación simulada de 1980 junto a la publi
 La compilación genera `/es/` y `/en/` ya renderizadas, una página raíz que redirige al idioma del visitante y `sitemap.xml`. Si el sitio está en la raíz de su dominio, también escribe `robots.txt`; en una subruta los buscadores no leen ese archivo, así que el sitemap hay que enviarlo desde sus herramientas para webmasters. Los enlaces canónicos y `hreflang` necesitan la dirección pública del sitio:
 
 ```bash
-SITE_URL=https://example.org/dilema-prisionero npm run build
+SITE_URL=https://example.org/prisoners-dilemma npm run build
 ```
 
 Las rutas de los recursos son relativas, así que `dist/` se puede servir desde cualquier alojamiento estático, también en una subruta como la de GitHub Pages.

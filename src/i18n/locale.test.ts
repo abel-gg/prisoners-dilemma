@@ -32,12 +32,12 @@ describe('localeFromPath', () => {
   })
 
   test('works under a sub-path such as a GitHub Pages project', () => {
-    expect(localeFromPath('/dilema-prisionero/en/')).toBe('en')
-    expect(localeFromPath('/dilema-prisionero/es/index.html')).toBe('es')
+    expect(localeFromPath('/prisoners-dilemma/en/')).toBe('en')
+    expect(localeFromPath('/prisoners-dilemma/es/index.html')).toBe('es')
   })
 
   test('returns null when the path names no language', () => {
     expect(localeFromPath('/')).toBeNull()
-    expect(localeFromPath('/dilema-prisionero/')).toBeNull()
+    expect(localeFromPath('/prisoners-dilemma/')).toBeNull()
   })
 })
