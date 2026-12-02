@@ -4,6 +4,9 @@ import userEvent from '@testing-library/user-event'
 import { EcologyChart, generationFromPointer, logStops } from './EcologyChart'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { SimulationProvider } from '../simulation/SimulationProvider'
+import { es } from '../content/es'
+
+const ui = es.evolution.chart
 
 describe('generationFromPointer', () => {
   test('inverts the log scale', () => {
@@ -46,12 +49,21 @@ describe('EcologyChart', () => {
     const { user } = setup()
     await user.tab()
     await user.keyboard('{ArrowRight}')
-    expect(screen.getByRole('status')).toHaveTextContent('Generación 0')
+    expect(screen.getByRole('status')).toHaveTextContent(ui.generation(0))
     await user.keyboard('{End}')
     const tip = screen.getByRole('status')
-    expect(tip).toHaveTextContent('Generación 1000')
-    expect(tip).toHaveTextContent('Stein y Rapoport: 32,3 %')
-    expect(tip).toHaveTextContent('7 ya han desaparecido')
+    expect(tip).toHaveTextContent(ui.generation(1000))
+    expect(tip).toHaveTextContent(`${es.name('stein-rapoport')}: ${es.fixed(32.3)} %`)
+    expect(tip).toHaveTextContent(ui.extinctCount(7))
+  })
+
+  test('draws each line with a few hundred points rather than one per generation', () => {
+    const { container } = setup()
+    for (const path of container.querySelectorAll('path.eco-line')) {
+      const points = path.getAttribute('d')!.split(/[ML]/).filter(Boolean)
+      expect(points.length).toBeLessThanOrEqual(250)
+      expect(points.at(-1)).toMatch(/^1000\.0,/)
+    }
   })
 
   test('hovering a row of the table highlights its line', () => {

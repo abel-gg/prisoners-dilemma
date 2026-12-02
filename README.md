@@ -35,7 +35,7 @@ npm run preview    # serve the build locally
 npm run reproduce  # print the simulated 1980 ranking next to the published one
 ```
 
-The build prerenders `/es/` and `/en/`, writes a root page that redirects to the visitor’s language, and generates `sitemap.xml` and `robots.txt`. Canonical and `hreflang` links need the public address of the site:
+The build prerenders `/es/` and `/en/`, writes a root page that redirects to the visitor’s language, and generates `sitemap.xml`. When the site sits at the root of its domain it also writes `robots.txt`; under a sub-path crawlers ignore that file, so submit the sitemap through the search engine’s webmaster tools instead. Canonical and `hreflang` links need the public address of the site:
 
 ```bash
 SITE_URL=https://example.org/prisoners-dilemma npm run build

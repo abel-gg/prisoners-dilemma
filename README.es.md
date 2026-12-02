@@ -35,7 +35,7 @@ npm run preview    # sirve la compilación en local
 npm run reproduce  # muestra la clasificación simulada de 1980 junto a la publicada
 ```
 
-La compilación genera `/es/` y `/en/` ya renderizadas, una página raíz que redirige al idioma del visitante, `sitemap.xml` y `robots.txt`. Los enlaces canónicos y `hreflang` necesitan la dirección pública del sitio:
+La compilación genera `/es/` y `/en/` ya renderizadas, una página raíz que redirige al idioma del visitante y `sitemap.xml`. Si el sitio está en la raíz de su dominio, también escribe `robots.txt`; en una subruta los buscadores no leen ese archivo, así que el sitemap hay que enviarlo desde sus herramientas para webmasters. Los enlaces canónicos y `hreflang` necesitan la dirección pública del sitio:
 
 ```bash
 SITE_URL=https://example.org/dilema-prisionero npm run build

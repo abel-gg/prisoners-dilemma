@@ -1,7 +1,7 @@
 /**
  * Turns the client build into one static page per language (/es/, /en/) with
  * the content and SEO tags already in the HTML, a root page that redirects to
- * the visitor's language, a sitemap and robots.txt.
+ * the visitor's language, a sitemap and, at a domain root, robots.txt.
  *
  * Runs after `vite build` and `vite build --ssr`. Set SITE_URL to the public
  * address of the site (used for canonical and hreflang links).
@@ -41,7 +41,8 @@ for (const locale of LOCALES) {
 
 writeFileSync(join(dist, 'index.html'), buildRootPage(SITE_URL))
 writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(SITE_URL))
-writeFileSync(join(dist, 'robots.txt'), buildRobots(SITE_URL))
+const robots = buildRobots(SITE_URL)
+if (robots) writeFileSync(join(dist, 'robots.txt'), robots)
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true })
 
 console.log(`Prerendered ${LOCALES.map((l) => `/${l}/`).join(', ')} for ${SITE_URL}`)

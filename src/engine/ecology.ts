@@ -4,6 +4,15 @@ export interface EcologyResult {
   generations: number[][]
 }
 
+/** First generation after which the share stays below `threshold`, or null if it ends above it. */
+export function extinctionGeneration(shares: number[], threshold: number): number | null {
+  if (shares.length === 0 || shares[shares.length - 1] >= threshold) return null
+  for (let g = shares.length - 1; g >= 0; g--) {
+    if (shares[g] >= threshold) return g + 1
+  }
+  return 0
+}
+
 /**
  * Axelrod's (1984) ecological simulation: each generation, a strategy's share
  * grows in proportion to its average score against the current population

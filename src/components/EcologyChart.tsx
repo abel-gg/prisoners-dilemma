@@ -1,5 +1,5 @@
 import { useMemo, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { runEcology } from '../engine/ecology'
+import { extinctionGeneration, runEcology } from '../engine/ecology'
 import { useCopy } from '../i18n/LocaleProvider'
 import { useSimulation } from '../simulation/SimulationProvider'
 
@@ -8,6 +8,7 @@ const EXTINCT = 1e-6
 const W = 1000
 const H = 400
 const KEYBOARD_STOPS = 80
+const PATH_POINTS = 200
 
 // Log scale: the extinctions happen in the first few dozen generations and would vanish on a linear axis.
 const xRatio = (g: number, total = GENERATIONS) => Math.log10(g + 1) / Math.log10(total + 1)
@@ -38,6 +39,7 @@ export function EcologyChart() {
   const { result } = useSimulation()
   const eco = useMemo(() => runEcology(result.matrix, result.ids, GENERATIONS), [result])
   const stops = useMemo(() => logStops(GENERATIONS), [])
+  const pathStops = useMemo(() => logStops(GENERATIONS, PATH_POINTS), [])
   const [active, setActive] = useState<number | null>(null)
   const [focus, setFocus] = useState<string | null>(null)
 
@@ -56,9 +58,10 @@ export function EcologyChart() {
         shares,
         nice: result.nice[i],
         final: shares[GENERATIONS],
-        extinctAt: shares.findIndex((p) => p < EXTINCT),
-        path: shares
-          .map((p, g) => `${g === 0 ? 'M' : 'L'}${x(g).toFixed(1)},${y(p).toFixed(1)}`)
+        extinctAt: extinctionGeneration(shares, EXTINCT),
+        // Evenly spaced on the log axis, so the early generations keep their detail.
+        path: pathStops
+          .map((g, k) => `${k === 0 ? 'M' : 'L'}${x(g).toFixed(1)},${y(shares[g]).toFixed(1)}`)
           .join(''),
       }
     })
@@ -216,7 +219,7 @@ export function EcologyChart() {
                   {copy.name(s.id)}
                 </th>
                 <td className="num">
-                  {s.extinctAt >= 0 ? ui.extinct(s.extinctAt) : share(s.final)}
+                  {s.extinctAt !== null ? ui.extinct(s.extinctAt) : share(s.final)}
                 </td>
               </tr>
             ))}

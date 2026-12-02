@@ -1,17 +1,15 @@
-import { useMemo } from 'react'
 import { Inline } from '../components/Prose'
 import { SOURCES, type Source } from '../data/historical'
 import { deriveObservations } from '../engine/observations'
-import { DEFAULT_PARAMS, runTournament } from '../engine/tournament'
 import { useCopy } from '../i18n/LocaleProvider'
+import { useSimulation } from '../simulation/SimulationProvider'
 import { FIRST_TOURNAMENT } from '../strategies/registry'
 import { Section } from './Section'
 
 export function SourcesSection() {
   const copy = useCopy()
   const notes = copy.sources.notes
-  // The note describes the 1980 setup, whatever the reader has changed above.
-  const original = useMemo(() => runTournament(DEFAULT_PARAMS), [])
+  const { original } = useSimulation()
   const vs = deriveObservations(original).find((o) => o.kind === 'vsPublished')
   const reconstructed = FIRST_TOURNAMENT.filter((s) => s.meta.fidelity === 'reconstructed').map(
     (s) => copy.name(s.meta.id),

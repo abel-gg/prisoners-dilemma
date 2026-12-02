@@ -9,6 +9,8 @@ import {
 
 interface SimulationContextValue {
   result: TournamentResult
+  /** The tournament with the 1980 settings, whatever the reader has changed. */
+  original: TournamentResult
   /** Accepts raw form values; they are normalised before running. */
   run(params: Partial<Record<keyof TournamentParams, unknown>>): void
   reset(): void
@@ -21,10 +23,15 @@ const SimulationContext = createContext<SimulationContextValue | null>(null)
 /** One tournament result shared by the simulation, analysis and evolution sections. */
 export function SimulationProvider({ children }: { children: ReactNode }) {
   const [params, setParams] = useState<TournamentParams>(DEFAULT_PARAMS)
-  const result = useMemo(() => runTournament(params), [params])
+  const original = useMemo(() => runTournament(DEFAULT_PARAMS), [])
+  const result = useMemo(
+    () => (params === DEFAULT_PARAMS ? original : runTournament(params)),
+    [params, original],
+  )
   const value = useMemo(
     () => ({
       result,
+      original,
       run: (next: Partial<Record<keyof TournamentParams, unknown>>) => {
         const normalized = normalizeParams({ ...params, ...next })
         // A tournament needs two entrants; keep the current result rather than fail.
@@ -33,7 +40,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
       },
       reset: () => setParams(DEFAULT_PARAMS),
     }),
-    [result, params],
+    [result, original, params],
   )
   return <SimulationContext.Provider value={value}>{children}</SimulationContext.Provider>
 }

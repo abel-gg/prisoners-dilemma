@@ -5,6 +5,8 @@ import type { ReactNode } from 'react'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import { SimulationProvider } from '../simulation/SimulationProvider'
 import { es } from '../content/es'
+import { duelRecord } from '../engine/duels'
+import { DEFAULT_PARAMS, runTournament } from '../engine/tournament'
 import { TournamentSection } from './02Tournament'
 import { StrategiesSection } from './03Strategies'
 import { SimulationSection } from './04Simulation'
@@ -24,7 +26,11 @@ function wrap(node: ReactNode) {
 describe('tournament section', () => {
   test('shows the setup with its sources', () => {
     wrap(<TournamentSection />)
-    expect(screen.getByText('200 jugadas por duelo, anunciadas')).toBeInTheDocument()
+    const table = screen.getByRole('table', { name: es.tournament.setup.title })
+    for (const [label, value] of es.tournament.setup.rows) {
+      expect(within(table).getByRole('rowheader', { name: label })).toBeInTheDocument()
+      expect(within(table).getByText(value)).toBeInTheDocument()
+    }
     expect(screen.getAllByText(/Rapoport, Seale & Colman/).length).toBeGreaterThan(0)
   })
 })
@@ -93,7 +99,9 @@ describe('simulation section', () => {
   test('clicking a cell of the map opens that match', async () => {
     const user = userEvent.setup()
     wrap(<SimulationSection />)
-    await user.click(screen.getByTitle(/^Joss contra Tit for Tat:/))
+    await user.click(
+      screen.getByTitle((t) => t.startsWith(`${es.simulation.duel.title('Joss', 'Tit for Tat')}:`)),
+    )
     expect(
       screen.getByRole('heading', { name: es.simulation.duel.title('Joss', 'Tit for Tat') }),
     ).toBeInTheDocument()
@@ -103,7 +111,10 @@ describe('simulation section', () => {
 describe('analysis section', () => {
   test('reports Tit for Tat’s head-to-head record from the live result', () => {
     wrap(<AnalysisSection />)
-    expect(screen.getByText(/^Tit for Tat supera a 0 rivales/)).toBeInTheDocument()
+    const { wins, ties, losses } = duelRecord(runTournament(DEFAULT_PARAMS), 'tit-for-tat')
+    expect(
+      screen.getByText(es.analysis.live.record('Tit for Tat', wins, ties, losses)),
+    ).toBeInTheDocument()
   })
 
   test('adds and removes the strategies that would have won', async () => {
@@ -120,15 +131,17 @@ describe('evolution section', () => {
   test('draws one line per strategy and marks the ones that die out', () => {
     const { container } = wrap(<EvolutionSection />)
     expect(container.querySelectorAll('path.eco-line')).toHaveLength(15)
-    expect(screen.getAllByText(/desaparece en la generación \d+/).length).toBe(7)
+    const extinct = new RegExp(`^${es.evolution.chart.extinct(0).replace(/0$/, '\\d+')}$`)
+    expect(screen.getAllByText(extinct)).toHaveLength(7)
   })
 })
 
 describe('second tournament section', () => {
   test('shows the published facts with sources', () => {
     wrap(<SecondTournamentSection />)
-    expect(screen.getByText('62 programas y Random (63)')).toBeInTheDocument()
-    expect(screen.getByText('Puesto 24')).toBeInTheDocument()
+    const { facts } = es.secondTournament
+    expect(screen.getByText(facts.entrantsValue(62, 63))).toBeInTheDocument()
+    expect(screen.getByText(facts.titForTwoTatsValue(24))).toBeInTheDocument()
   })
 })
 
@@ -136,6 +149,11 @@ describe('sources section', () => {
   test('lists the bibliography and the measured difference from 1980', () => {
     wrap(<SourcesSection />)
     expect(screen.getByText(/^Axelrod, R\. \(1980\)\. Effective Choice/)).toBeInTheDocument()
-    expect(screen.getByText(/Tit for Tat queda tercera/)).toBeInTheDocument()
+    const note = es.sources.notes
+      .reproduction(3, es.name('stein-rapoport'), 5, 15)
+      .replace(/\*\*/g, '')
+    expect(
+      screen.getByText((_, el) => el?.tagName === 'LI' && el.textContent === note),
+    ).toBeInTheDocument()
   })
 })

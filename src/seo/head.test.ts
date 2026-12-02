@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { buildHead, buildSitemap } from './head'
+import { buildHead, buildRobots, buildSitemap } from './head'
 
 const SITE = 'https://example.org/dilema'
 
@@ -50,5 +50,17 @@ describe('buildSitemap', () => {
     expect(xml).toContain('<loc>https://example.org/dilema/es/</loc>')
     expect(xml).toContain('<loc>https://example.org/dilema/en/</loc>')
     expect(xml.match(/xhtml:link/g)).toHaveLength(6)
+  })
+})
+
+describe('buildRobots', () => {
+  test('points crawlers to the sitemap when the site sits at the root of its domain', () => {
+    expect(buildRobots('https://example.org/')).toBe(
+      'User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n',
+    )
+  })
+
+  test('writes nothing under a sub-path, where crawlers never read robots.txt', () => {
+    expect(buildRobots('https://abel-gg.github.io/dilema-prisionero')).toBeNull()
   })
 })

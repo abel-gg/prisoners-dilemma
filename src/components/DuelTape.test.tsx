@@ -4,6 +4,9 @@ import userEvent from '@testing-library/user-event'
 import { DuelTape, indexFromPointer } from './DuelTape'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 import type { Action } from '../engine/types'
+import { es } from '../content/es'
+
+const { move, cooperates, defects } = es.tape
 
 describe('indexFromPointer', () => {
   test('maps a horizontal position to a move slot', () => {
@@ -40,7 +43,7 @@ function setup() {
 describe('DuelTape', () => {
   test('labels the axis and marks the first and last move', () => {
     setup()
-    expect(screen.getByText('Jugada')).toBeInTheDocument()
+    expect(screen.getByText(move)).toBeInTheDocument()
     expect(screen.getByText('1')).toBeInTheDocument()
     expect(screen.getByText('4')).toBeInTheDocument()
   })
@@ -50,12 +53,12 @@ describe('DuelTape', () => {
     await user.tab()
     await user.keyboard('{ArrowRight}')
     const tip = screen.getByRole('status')
-    expect(tip).toHaveTextContent('Jugada 1')
-    expect(tip).toHaveTextContent('Ana: coopera')
-    expect(tip).toHaveTextContent('Bea: coopera')
+    expect(tip).toHaveTextContent(`${move} 1`)
+    expect(tip).toHaveTextContent(`Ana: ${cooperates}`)
+    expect(tip).toHaveTextContent(`Bea: ${cooperates}`)
     await user.keyboard('{ArrowRight}{ArrowRight}')
-    expect(tip).toHaveTextContent('Jugada 3')
-    expect(tip).toHaveTextContent('Ana: traiciona')
+    expect(tip).toHaveTextContent(`${move} 3`)
+    expect(tip).toHaveTextContent(`Ana: ${defects}`)
     expect(tip).toHaveTextContent('5 · 0')
     expect(tip).toHaveTextContent('8 · 8')
   })
@@ -64,7 +67,7 @@ describe('DuelTape', () => {
     const user = setup()
     await user.tab()
     await user.keyboard('{End}')
-    expect(screen.getByRole('status')).toHaveTextContent('Jugada 4')
+    expect(screen.getByRole('status')).toHaveTextContent(`${move} 4`)
   })
 
   test('a mouse click neither focuses nor selects the tape', () => {

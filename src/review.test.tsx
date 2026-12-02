@@ -88,7 +88,9 @@ describe('final review fixes', () => {
   test('the selected duel follows a rerun with new settings', async () => {
     const user = userEvent.setup()
     const { container } = wrap(<SimulationSection />)
-    await user.click(screen.getByTitle(/^Joss contra Tit for Tat:/))
+    await user.click(
+      screen.getByTitle((t) => t.startsWith(`${es.simulation.duel.title('Joss', 'Tit for Tat')}:`)),
+    )
     act(() => api!.run({ rounds: 50 }))
     expect(
       screen.getByRole('heading', { name: es.simulation.duel.title('Joss', 'Tit for Tat') }),

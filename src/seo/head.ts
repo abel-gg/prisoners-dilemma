@@ -94,6 +94,8 @@ ${entries.join('\n')}
 `
 }
 
-export function buildRobots(siteUrl: string): string {
+/** Crawlers only read robots.txt at the root of a domain, so under a sub-path there is nothing to write. */
+export function buildRobots(siteUrl: string): string | null {
+  if (new URL(siteUrl).pathname.replace(/\/+$/, '') !== '') return null
   return `User-agent: *\nAllow: /\n\nSitemap: ${trimSlash(siteUrl)}/sitemap.xml\n`
 }

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { runEcology } from './ecology'
+import { extinctionGeneration, runEcology } from './ecology'
 
 const matrix = [
   [600, 199],
@@ -30,4 +30,14 @@ test('after 1000 generations TFT dominates', () => {
 test('accepts a custom initial distribution', () => {
   const r = runEcology(matrix, ids, 0, [0.1, 0.9])
   expect(r.generations[0]).toEqual([0.1, 0.9])
+})
+
+test('a strategy dies out at the generation after which it never recovers', () => {
+  expect(extinctionGeneration([0.5, 1e-7, 0.3, 1e-8, 1e-9], 1e-6)).toBe(3)
+  expect(extinctionGeneration([1e-7, 1e-8], 1e-6)).toBe(0)
+})
+
+test('a strategy that ends above the threshold has not died out, even after a dip', () => {
+  expect(extinctionGeneration([0.5, 1e-7, 0.3], 1e-6)).toBeNull()
+  expect(extinctionGeneration([0.5, 0.4], 1e-6)).toBeNull()
 })
