@@ -93,7 +93,7 @@ export const article: typeof es = {
       '**Provocable.** If the opponent defects, it answers straight away. A player who never answers invites exploitation.',
       '**Forgiving.** Once the opponent cooperates again, it holds no grudge. Friedman was nice and provocable but never forgave, and came seventh: a single defection, even a probing one, locked it into defecting for the rest of the match.',
       '**Clear.** Its behaviour is easy to read, so cooperating with it pays. Strategies that tried to model the opponent often looked random from the outside and got defections in return.',
-      'Dawkins stresses a fifth trait: Tit for Tat is not envious. It never scores more than its opponent in a match; at best it draws. It won the tournament without winning a single encounter, because it got almost everyone to cooperate with it.',
+      'Axelrod later added a piece of advice that Dawkins takes up: do not be envious. Tit for Tat never scores more than its opponent in a match; at best it draws. It won the tournament without winning a single encounter, because it got almost everyone to cooperate with it.',
       'Axelrod also pointed out that some strategies would have won had anyone submitted them. The best known is Tit for Two Tats, more forgiving still: it only answers after two defections in a row. Another is a version of Downing that opened by cooperating. He also mentioned LOOK AHEAD, based on the tree-search techniques of chess programs, but no published description is detailed enough to rebuild it, so it is left out here.',
     ],
     live: {

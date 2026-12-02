@@ -92,7 +92,7 @@ export const article = {
       '**Responde a la provocación.** Si el rival traiciona, contesta enseguida. Quien no responde invita a que le exploten.',
       '**Indulgente.** Cuando el rival vuelve a cooperar, no le guarda rencor. Friedman era amable y respondía, pero no perdonaba nunca, y quedó séptima: una sola traición, aunque fuera un tanteo, la condenaba a traicionar el resto del duelo.',
       '**Clara.** Su comportamiento se entiende pronto, así que al rival le conviene cooperar con ella. Las estrategias que intentaban modelar al rival a menudo parecían aleatorias desde fuera y recibían traiciones a cambio.',
-      'Dawkins subraya un quinto rasgo: Tit for Tat no es envidiosa. Nunca puntúa más que su rival en un duelo; como mucho empata. Ganó el torneo sin ganar un solo enfrentamiento, porque consiguió que casi todos cooperaran con ella.',
+      'Axelrod añadió después un consejo que Dawkins recoge: no ser envidioso. Tit for Tat nunca puntúa más que su rival en un duelo; como mucho empata. Ganó el torneo sin ganar un solo enfrentamiento, porque consiguió que casi todos cooperaran con ella.',
       'Axelrod señaló además que algunas estrategias habrían ganado de haberse presentado. La más conocida es Tit for Two Tats, todavía más indulgente: solo responde tras dos traiciones seguidas. Otra es una versión de Downing que empezara cooperando. También mencionó LOOK AHEAD, basada en técnicas de búsqueda de los programas de ajedrez, pero no hay una descripción publicada que permita reconstruirla, así que aquí no aparece.',
     ],
     live: {
