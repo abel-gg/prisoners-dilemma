@@ -19,7 +19,7 @@ import { titForTat } from './titForTat'
 import { titForTwoTats } from './titForTwoTats'
 import { tullock } from './tullock'
 
-/** Las 15 estrategias del primer torneo, en el orden de la clasificación publicada. */
+/** The 15 entries of the first tournament, in published ranking order. */
 export const FIRST_TOURNAMENT: StrategyDef[] = [
   titForTat,
   tidemanChieruzzi,
@@ -38,13 +38,13 @@ export const FIRST_TOURNAMENT: StrategyDef[] = [
   random,
 ]
 
-/** Estrategias que no participaron en el primer torneo, para comparar. */
+/** Strategies that did not enter the first tournament, for comparison. */
 export const EXTRAS: StrategyDef[] = [titForTwoTats, revisedDowning, allC, allD]
 
 const BY_ID = new Map([...FIRST_TOURNAMENT, ...EXTRAS].map((s) => [s.meta.id, s]))
 
 export function getStrategy(id: string): StrategyDef {
   const s = BY_ID.get(id)
-  if (!s) throw new Error(`Estrategia desconocida: ${id}`)
+  if (!s) throw new Error(`Unknown strategy: ${id}`)
   return s
 }

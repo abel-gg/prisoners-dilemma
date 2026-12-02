@@ -1,16 +1,14 @@
 import { FIRST_TOURNAMENT_PUBLISHED, TOURNAMENT_SETUP } from '../data/historical'
-import { FIRST_TOURNAMENT, getStrategy } from '../strategies/registry'
+import { FIRST_TOURNAMENT } from '../strategies/registry'
 import type { TournamentResult } from './tournament'
 
-export interface Observation {
-  id: string
-  text: string
-}
+/** Facts about a tournament result. Rendering them as prose is the content layer's job. */
+export type Observation =
+  | { kind: 'winner'; id: string; score: number; nice: boolean }
+  | { kind: 'top8Nice'; niceCount: number; firstNotNice?: { id: string; rank: number } }
+  | { kind: 'vsPublished'; titForTatRank: number; sameRankCount: number; total: number }
 
-const fmt = (x: number) => x.toLocaleString('es-ES', { maximumFractionDigits: 1 })
-const nameOf = (id: string) => getStrategy(id).meta.name
-
-/** ¿Se ha jugado exactamente el torneo de 1980 (mismas estrategias, rondas y repeticiones)? */
+/** True when the run used exactly the 1980 setup (same entries, rounds and repetitions). */
 export function isOriginalSetup(r: TournamentResult): boolean {
   const original = new Set(FIRST_TOURNAMENT.map((s) => s.meta.id))
   return (
@@ -21,40 +19,31 @@ export function isOriginalSetup(r: TournamentResult): boolean {
   )
 }
 
-/** Observaciones en español sobre un resultado cualquiera, sin suponer quién gana. */
+/** Observations that hold for any result, without assuming who wins. */
 export function deriveObservations(r: TournamentResult): Observation[] {
-  const obs: Observation[] = []
   const isNice = (id: string) => r.nice[r.ids.indexOf(id)]
+  const obs: Observation[] = []
 
   const winner = r.ranking[0]
-  obs.push({
-    id: 'winner',
-    text: isNice(winner.id)
-      ? `Gana ${nameOf(winner.id)}, con ${fmt(winner.score)} puntos de media por partida, y es amable: no traiciona nunca antes que su rival.`
-      : `Gana ${nameOf(winner.id)}, con ${fmt(winner.score)} puntos de media por partida, y no es amable: en algún duelo traiciona antes que su rival.`,
-  })
+  obs.push({ kind: 'winner', id: winner.id, score: winner.score, nice: isNice(winner.id) })
 
   if (r.ranking.length >= 8) {
-    const top = r.ranking.slice(0, 8)
-    const niceCount = top.filter((e) => isNice(e.id)).length
+    const niceCount = r.ranking.slice(0, 8).filter((e) => isNice(e.id)).length
     const firstNotNice = r.ranking.find((e) => !isNice(e.id))
-    let text = `${niceCount} de las 8 primeras son amables.`
-    if (firstNotNice) {
-      text += ` La primera que no lo es, ${nameOf(firstNotNice.id)}, queda en el puesto ${firstNotNice.rank}.`
-    }
-    obs.push({ id: 'top8-nice', text })
+    obs.push({
+      kind: 'top8Nice',
+      niceCount,
+      firstNotNice: firstNotNice && { id: firstNotNice.id, rank: firstNotNice.rank },
+    })
   }
 
   if (isOriginalSetup(r)) {
-    const tftRank = r.ranking.find((e) => e.id === 'tit-for-tat')!.rank
     const published = new Map(FIRST_TOURNAMENT_PUBLISHED.map((e) => [e.id, e.rank]))
-    const same = r.ranking.filter((e) => published.get(e.id) === e.rank).length
     obs.push({
-      id: 'vs-published',
-      text:
-        tftRank === 1
-          ? `Con los parámetros de 1980, Tit for Tat gana, como en el torneo original. ${same} de las 15 estrategias repiten el puesto publicado.`
-          : `Con los parámetros de 1980, Tit for Tat queda en el puesto ${tftRank}; en el torneo original ganó. ${same} de las 15 estrategias repiten el puesto publicado.`,
+      kind: 'vsPublished',
+      titForTatRank: r.ranking.find((e) => e.id === 'tit-for-tat')!.rank,
+      sameRankCount: r.ranking.filter((e) => published.get(e.id) === e.rank).length,
+      total: r.ranking.length,
     })
   }
 

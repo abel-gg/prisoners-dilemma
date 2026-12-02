@@ -7,7 +7,7 @@ const C: Action = 'C'
 const D: Action = 'D'
 
 describe('freshStartAllowed', () => {
-  // N = 100: media 50, desviación típica 5, límites a 3σ: 35 y 65.
+  // N = 100: mean 50, standard deviation 5, 3σ bounds: 35 and 65.
   const base = {
     currentRound: 120,
     lastFreshStart: 0,
@@ -18,49 +18,49 @@ describe('freshStartAllowed', () => {
     oppMovesSoFar: 100,
   }
 
-  test('se permite en el límite inferior de 3σ', () => {
+  test('allowed at the lower 3σ bound', () => {
     expect(freshStartAllowed(base)).toBe(true)
   })
-  test('no se permite dentro de los límites', () => {
+  test('not allowed within the bounds', () => {
     expect(freshStartAllowed({ ...base, rememberedDefections: 36 })).toBe(false)
   })
-  test('se permite en el límite superior de 3σ', () => {
+  test('allowed at the upper 3σ bound', () => {
     expect(freshStartAllowed({ ...base, rememberedDefections: 65 })).toBe(true)
   })
-  test('exige ir 10 puntos por delante', () => {
+  test('requires being 10 points ahead', () => {
     expect(freshStartAllowed({ ...base, scoreDiff: 9 })).toBe(false)
   })
-  test('exige que queden al menos 10 jugadas', () => {
+  test('requires at least 10 moves left', () => {
     expect(freshStartAllowed({ ...base, matchLength: 129 })).toBe(false)
   })
-  test('exige 20 jugadas desde el último nuevo comienzo', () => {
+  test('requires 20 moves since the last fresh start', () => {
     expect(freshStartAllowed({ ...base, lastFreshStart: 101 })).toBe(false)
   })
-  test('exige que el rival acabe de cooperar', () => {
+  test('requires the opponent to have just cooperated', () => {
     expect(freshStartAllowed({ ...base, oppLastMove: D })).toBe(false)
   })
 })
 
-describe('Tideman y Chieruzzi', () => {
-  test('contra ALL-C coopera hasta las dos últimas jugadas', () => {
+describe('Tideman & Chieruzzi', () => {
+  test('vs ALL-C cooperates until the last two moves', () => {
     const moves = playAgainst(tidemanChieruzzi, [C], { rounds: 200 })
     expect(moves.slice(0, 198).every((m) => m === C)).toBe(true)
     expect(moves.slice(198)).toEqual([D, D])
   })
 
-  test('contra ALL-D coopera en la primera y traiciona en todas las demás', () => {
+  test('vs ALL-D cooperates on move 1 and defects on every other move', () => {
     const moves = playAgainst(tidemanChieruzzi, [D], { rounds: 200 })
     expect(moves[0]).toBe(C)
     expect(moves.slice(1).every((m) => m === D)).toBe(true)
   })
 
-  test('la represalia se alarga una jugada con cada traición', () => {
+  test('each retaliation run is one move longer than the last', () => {
     const opp: Action[] = Array.from({ length: 12 }, (_, i) => (i === 1 || i === 5 ? D : C))
     const moves = playAgainst(tidemanChieruzzi, opp, { rounds: 12, matchLength: 200 })
-    expect(moves[2]).toBe(D) // jugada 3
-    expect(moves[3]).toBe(C) // jugada 4
-    expect(moves[6]).toBe(D) // jugada 7
-    expect(moves[7]).toBe(D) // jugada 8
-    expect(moves[8]).toBe(C) // jugada 9
+    expect(moves[2]).toBe(D) // move 3
+    expect(moves[3]).toBe(C) // move 4
+    expect(moves[6]).toBe(D) // move 7
+    expect(moves[7]).toBe(D) // move 8
+    expect(moves[8]).toBe(C) // move 9
   })
 })

@@ -5,32 +5,26 @@ import { playMatch } from '../engine/match'
 
 const ALL = [...FIRST_TOURNAMENT, ...EXTRAS]
 
-describe('registro', () => {
-  test('el primer torneo tiene 15 estrategias (14 participantes y Random)', () => {
+describe('registry', () => {
+  test('the first tournament has 15 strategies (14 entries plus Random)', () => {
     expect(FIRST_TOURNAMENT).toHaveLength(15)
     expect(FIRST_TOURNAMENT.every((s) => s.meta.tournament === 'first')).toBe(true)
     expect(EXTRAS.every((s) => s.meta.tournament === 'extra')).toBe(true)
   })
 
-  test('los identificadores son únicos', () => {
+  test('ids are unique', () => {
     const ids = ALL.map((s) => s.meta.id)
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  test('toda estrategia reconstruida explica sus supuestos', () => {
-    for (const s of ALL.filter((s) => s.meta.fidelity === 'reconstruida')) {
-      expect(s.meta.notes?.trim()).toBeTruthy()
-    }
-  })
-
-  test('getStrategy encuentra por id y falla con uno desconocido', () => {
-    expect(getStrategy('tit-for-tat').meta.name).toBe('Tit for Tat')
+  test('getStrategy finds by id and throws on an unknown one', () => {
+    expect(getStrategy('tit-for-tat').meta.id).toBe('tit-for-tat')
     expect(() => getStrategy('nope')).toThrow()
   })
 })
 
-describe('datos históricos', () => {
-  test('cada entrada publicada corresponde a una estrategia y los puestos van de 1 a 15', () => {
+describe('historical data', () => {
+  test('every published entry maps to a strategy and ranks run from 1 to 15', () => {
     const ids = new Set(FIRST_TOURNAMENT.map((s) => s.meta.id))
     expect(FIRST_TOURNAMENT_PUBLISHED.every((e) => ids.has(e.id))).toBe(true)
     expect(FIRST_TOURNAMENT_PUBLISHED.map((e) => e.rank).sort((a, b) => a - b)).toEqual(
@@ -38,34 +32,31 @@ describe('datos históricos', () => {
     )
   })
 
-  test('FIRST_TOURNAMENT sigue el orden de la clasificación publicada', () => {
+  test('FIRST_TOURNAMENT follows the published ranking order', () => {
     const byRank = [...FIRST_TOURNAMENT_PUBLISHED].sort((a, b) => a.rank - b.rank).map((e) => e.id)
     expect(FIRST_TOURNAMENT.map((s) => s.meta.id)).toEqual(byRank)
   })
 
-  test('todo dato histórico cita su fuente', () => {
+  test('every historical figure cites its source', () => {
     expect(FIRST_TOURNAMENT_PUBLISHED.every((e) => e.source.full.trim().length > 0)).toBe(true)
     expect(TOURNAMENT_SETUP.source.full.trim().length).toBeGreaterThan(0)
   })
 
-  test('parámetros del torneo original', () => {
+  test('original tournament parameters', () => {
     expect(TOURNAMENT_SETUP.rounds).toBe(200)
     expect(TOURNAMENT_SETUP.repetitions).toBe(5)
     expect(TOURNAMENT_SETUP.payoffs).toEqual({ R: 3, T: 5, P: 1, S: 0 })
   })
 })
 
-describe('robustez en partidas cortas y largas', () => {
-  test.each([1, 2, 3, 60])(
-    'todas contra todas con %i jugadas: sin errores y solo C o D',
-    (rounds) => {
-      for (const a of ALL) {
-        for (const b of ALL) {
-          const r = playMatch(a, b, { rounds, seedA: 1, seedB: 2 })
-          expect(r.movesA).toHaveLength(rounds)
-          expect([...r.movesA, ...r.movesB].every((m) => m === 'C' || m === 'D')).toBe(true)
-        }
+describe('robustness in short and long matches', () => {
+  test.each([1, 2, 3, 60])('round robin with %i moves: no errors and only C or D', (rounds) => {
+    for (const a of ALL) {
+      for (const b of ALL) {
+        const r = playMatch(a, b, { rounds, seedA: 1, seedB: 2 })
+        expect(r.movesA).toHaveLength(rounds)
+        expect([...r.movesA, ...r.movesB].every((m) => m === 'C' || m === 'D')).toBe(true)
       }
-    },
-  )
+    }
+  })
 })

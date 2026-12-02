@@ -4,16 +4,7 @@ import type { StrategyDef } from '../engine/types'
 const ALPHA = 0.05
 
 export const graaskamp: StrategyDef = {
-  meta: {
-    id: 'graaskamp',
-    name: 'Graaskamp',
-    author: 'James Graaskamp',
-    fidelity: 'reconstruida',
-    rule: 'Juega Tit for Tat durante 50 jugadas, traiciona en la 51 para tantear al rival y vuelve a Tit for Tat hasta la 56. Después: si el rival parece aleatorio, traiciona siempre; si juega como Tit for Tat o como ella misma, sigue con Tit for Tat; en otro caso coopera, con traiciones esporádicas cada 5 a 15 jugadas.',
-    notes:
-      'La parte original que identificaba al rival «por analogía» no se conoce. Como Axelrod-Python, se usa una prueba chi-cuadrado (α = 0,05) para detectar rivales aleatorios, y la comprobación de clon es un supuesto. Se reproduce también un efecto de la biblioteca: la traición esporádica solo se comprueba en la última rama, así que puede no volver a producirse.',
-    tournament: 'first',
-  },
+  meta: { id: 'graaskamp', fidelity: 'reconstructed', tournament: 'first' },
   create: () => {
     let opponentIsRandom = false
     let nextRandomDefection: number | null = null

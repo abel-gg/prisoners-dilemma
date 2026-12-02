@@ -3,8 +3,8 @@ import { createRng } from '../engine/rng'
 import type { Action, StrategyDef } from '../engine/types'
 
 /**
- * Solo para tests: enfrenta una estrategia a un rival que juega una secuencia
- * fija (si se acaba, repite su última jugada). Devuelve las jugadas de la estrategia.
+ * Test helper: plays a strategy against a scripted opponent (the last scripted
+ * move repeats once the script runs out). Returns the strategy's moves.
  */
 export function playAgainst(
   def: StrategyDef,

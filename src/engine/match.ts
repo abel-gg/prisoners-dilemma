@@ -16,7 +16,7 @@ export interface MatchOptions {
   payoffs?: Payoffs
 }
 
-/** Juega una partida completa entre dos estrategias; cada una con su propio generador. */
+/** Plays a full match between two strategies, each with its own random generator. */
 export function playMatch(a: StrategyDef, b: StrategyDef, opts: MatchOptions): MatchResult {
   const payoffs = opts.payoffs ?? AXELROD_PAYOFFS
   const playerA = a.create()

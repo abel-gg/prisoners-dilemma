@@ -15,17 +15,17 @@ function run(strategy: Strategy, matchLength: number): Action[] {
   return own
 }
 
-test('fuerza D en las dos últimas jugadas de una partida de 200', () => {
+test('forces D on the last two moves of a 200-move match', () => {
   const moves = run(withFinalDefections(2, { decide: () => 'C' }), 200)
   expect(moves.slice(0, 198).every((m) => m === 'C')).toBe(true)
   expect(moves.slice(198)).toEqual(['D', 'D'])
 })
 
-test('en una partida de una sola jugada, esa jugada es D', () => {
+test('in a one-move match, that move is D', () => {
   expect(run(withFinalDefections(2, { decide: () => 'C' }), 1)).toEqual(['D'])
 })
 
-test('la estrategia interna se consulta en todas las jugadas', () => {
+test('the inner strategy is consulted on every move', () => {
   let calls = 0
   run(
     withFinalDefections(2, {

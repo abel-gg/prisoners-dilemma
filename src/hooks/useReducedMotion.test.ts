@@ -13,12 +13,12 @@ function mockMatchMedia(matches: boolean) {
 
 afterEach(() => vi.restoreAllMocks())
 
-test('devuelve true si el sistema pide reducir el movimiento', () => {
+test('returns true when the system asks for reduced motion', () => {
   mockMatchMedia(true)
   expect(renderHook(() => useReducedMotion()).result.current).toBe(true)
 })
 
-test('devuelve false en caso contrario', () => {
+test('returns false otherwise', () => {
   mockMatchMedia(false)
   expect(renderHook(() => useReducedMotion()).result.current).toBe(false)
 })

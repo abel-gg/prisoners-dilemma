@@ -5,16 +5,7 @@ import { withFinalDefections } from './final'
 const ALPHA = 0.05
 
 export const steinRapoport: StrategyDef = {
-  meta: {
-    id: 'stein-rapoport',
-    name: 'Stein y Rapoport',
-    author: 'William Stein y Amnon Rapoport',
-    fidelity: 'documentada',
-    rule: 'Coopera en las cuatro primeras jugadas y después juega Tit for Tat. Cada 15 jugadas aplica una prueba chi-cuadrado a las jugadas del rival: si no puede descartar que juegue al azar, traiciona hasta la siguiente comprobación. Traiciona en las dos últimas jugadas.',
-    notes:
-      'La descripción original menciona además una comprobación de alternancia (CD/DC) que la reconstrucción de Axelrod-Python no implementa; aquí tampoco.',
-    tournament: 'first',
-  },
+  meta: { id: 'stein-rapoport', fidelity: 'documented', tournament: 'first' },
   create: () => {
     let opponentIsRandom = false
     return withFinalDefections(2, {

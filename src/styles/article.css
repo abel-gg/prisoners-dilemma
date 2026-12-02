@@ -1,4 +1,4 @@
-/* Estructura: índice lateral + columna de lectura; las figuras anchas desbordan la columna. */
+/* Layout: side table of contents + reading column; wide figures break out of the column. */
 .layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -30,7 +30,7 @@
   max-width: var(--wide);
 }
 
-/* Cabecera */
+/* Masthead */
 .masthead {
   padding: var(--space-6) 0 var(--space-5);
   border-bottom: 1px solid var(--rule);
@@ -61,7 +61,7 @@ h1 {
   margin: 0;
 }
 
-/* Secciones */
+/* Sections */
 .section {
   padding-bottom: var(--space-6);
   scroll-margin-top: var(--space-4);
@@ -148,7 +148,7 @@ figcaption {
   font-variant-numeric: tabular-nums;
 }
 
-/* Datos: tablas */
+/* Data tables */
 .data-table {
   width: 100%;
   border-collapse: collapse;
@@ -176,7 +176,7 @@ figcaption {
   text-align: right;
 }
 
-/* Marcas de jugada: color + letra, legibles sin color. */
+/* Move marks: colour plus letter, readable without colour. */
 .move {
   display: inline-grid;
   place-items: center;
@@ -198,7 +198,7 @@ figcaption {
   color: var(--bg);
 }
 
-/* Índice lateral */
+/* Table of contents */
 .toc {
   font-family: var(--sans);
   font-size: 0.875rem;

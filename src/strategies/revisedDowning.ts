@@ -3,16 +3,7 @@ import type { Action, StrategyDef } from '../engine/types'
 const flip = (a: Action): Action => (a === 'C' ? 'D' : 'C')
 
 export const revisedDowning: StrategyDef = {
-  meta: {
-    id: 'revised-downing',
-    name: 'Downing revisado',
-    author: 'Leslie Downing (segundo torneo)',
-    fidelity: 'documentada',
-    rule: 'La misma idea que Downing (estimar cómo responde el rival a la cooperación y a la traición), pero empieza cooperando y decide con umbrales fijos a partir de dos estimaciones: cuánto coopera el rival después de una cooperación suya y cuánto después de una traición.',
-    notes:
-      'No participó en el primer torneo. Axelrod señaló que una versión revisada de Downing que empezara cooperando habría ganado. Esta es la versión que Downing envió al segundo torneo, reconstruida por Axelrod-Python a partir del código Fortran original.',
-    tournament: 'extra',
-  },
+  meta: { id: 'revised-downing', fidelity: 'documented', tournament: 'extra' },
   create: () => {
     let good = 1
     let bad = 0

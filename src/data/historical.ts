@@ -1,9 +1,9 @@
 import { AXELROD_PAYOFFS, type Payoffs } from '../engine/payoffs'
 
 export interface Source {
-  /** Referencia breve, para mostrar junto al dato. */
+  /** Short reference shown next to a figure. */
   short: string
-  /** Referencia completa. */
+  /** Full bibliographic reference. */
   full: string
   url?: string
 }
@@ -20,30 +20,30 @@ export const SOURCES = {
   },
   axelrod1984: {
     short: 'Axelrod (1984)',
-    full: 'Axelrod, R. (1984). The Evolution of Cooperation. Nueva York: Basic Books.',
+    full: 'Axelrod, R. (1984). The Evolution of Cooperation. New York: Basic Books.',
   },
   dawkins1989: {
     short: 'Dawkins (1989)',
-    full: 'Dawkins, R. (1989). The Selfish Gene (2.ª ed.), cap. 12: «Nice guys finish first». Oxford University Press.',
+    full: 'Dawkins, R. (1989). The Selfish Gene (2nd ed.), ch. 12, “Nice guys finish first”. Oxford: Oxford University Press.',
   },
   rapoport2015: {
-    short: 'Rapoport, Seale y Colman (2015)',
-    full: 'Rapoport, A., Seale, D. A. y Colman, A. M. (2015). Is Tit-for-Tat the Answer? On the Conclusions Drawn from Axelrod’s Tournaments. PLOS ONE, 10(7), e0134128.',
+    short: 'Rapoport, Seale & Colman (2015)',
+    full: 'Rapoport, A., Seale, D. A., & Colman, A. M. (2015). Is Tit-for-Tat the Answer? On the Conclusions Drawn from Axelrod’s Tournaments. PLOS ONE, 10(7), e0134128.',
     url: 'https://doi.org/10.1371/journal.pone.0134128',
   },
   axelrodPython: {
     short: 'Axelrod-Python',
-    full: 'The Axelrod project developers. Axelrod: a research tool for the Iterated Prisoner’s Dilemma (biblioteca de código abierto).',
+    full: 'The Axelrod project developers. Axelrod: a research tool for the Iterated Prisoner’s Dilemma.',
     url: 'https://github.com/Axelrod-Python/Axelrod',
   },
   axelrodPythonFirst: {
-    short: 'Axelrod-Python, «Running Axelrod’s First Tournament»',
-    full: 'The Axelrod project developers. Running Axelrod’s First Tournament (tutorial de la documentación).',
+    short: 'Axelrod-Python, “Running Axelrod’s First Tournament”',
+    full: 'The Axelrod project developers. Running Axelrod’s First Tournament (documentation tutorial).',
     url: 'https://axelrod.readthedocs.io/en/latest/tutorials/running_axelrods_first_tournament/index.html',
   },
   knight2019: {
     short: 'Knight (2019)',
-    full: 'Knight, V. (2019). Not reproducing Axelrod’s first tournament (entrada de blog).',
+    full: 'Knight, V. (2019). Not reproducing Axelrod’s first tournament (blog post).',
     url: 'https://vknight.org/blog/posts/reproducing-axelrods-first-tournament/',
   },
 } satisfies Record<string, Source>
@@ -51,15 +51,15 @@ export const SOURCES = {
 export interface HistoricalEntry {
   id: string
   rank: number
-  /** Puntuación media por partida de 200 jugadas. */
+  /** Average score per 200-move match. */
   score: number
   source: Source
   verified: boolean
 }
 
 /**
- * Clasificación publicada del primer torneo (Axelrod 1980a), verificada con la
- * tabla 2 de Rapoport, Seale y Colman (2015), que la reproduce.
+ * Published ranking of the first tournament (Axelrod 1980a), checked against
+ * table 2 of Rapoport, Seale & Colman (2015), which reproduces it.
  */
 const RANKING: [id: string, score: number][] = [
   ['tit-for-tat', 504],
@@ -97,7 +97,8 @@ export const TOURNAMENT_SETUP: {
   rounds: 200,
   repetitions: 5,
   payoffs: AXELROD_PAYOFFS,
-  // 200 jugadas y pagos: Rapoport, Seale y Colman (2015). Cinco repeticiones: Axelrod-Python, citando a Axelrod (1980a).
+  // 200 moves and payoffs: Rapoport, Seale & Colman (2015).
+  // Five repetitions: Axelrod-Python documentation, citing Axelrod (1980a).
   source: SOURCES.axelrodPythonFirst,
   verified: true,
 }

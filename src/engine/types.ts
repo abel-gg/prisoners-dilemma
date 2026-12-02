@@ -1,44 +1,39 @@
 import type { Payoffs } from './payoffs'
 import type { Rng } from './rng'
 
-/** C = cooperar, D = traicionar (defect). */
+/** C = cooperate, D = defect. */
 export type Action = 'C' | 'D'
 
-/** Lo que una estrategia puede ver al decidir su jugada. */
+/** What a strategy can see when choosing its move. */
 export interface MatchView {
-  /** Mis jugadas anteriores (índice 0 = jugada 1). */
+  /** My previous moves (index 0 = move 1). */
   own: readonly Action[]
-  /** Jugadas anteriores del rival. */
+  /** The opponent's previous moves. */
   opp: readonly Action[]
-  /** Longitud de la partida, conocida por las estrategias (como en el torneo de 1980). */
+  /** Match length, known to the strategies (as in the 1980 tournament). */
   matchLength: number
-  /** Generador aleatorio propio de este jugador. */
+  /** This player's own random generator. */
   rng: Rng
   payoffs: Payoffs
 }
 
-/** Una estrategia en juego. Puede guardar estado interno durante la partida. */
+/** A strategy in play. It may keep internal state for the duration of a match. */
 export interface Strategy {
   decide(view: MatchView): Action
 }
 
-export type Fidelity = 'documentada' | 'reconstruida'
+/** documented: rule fully described in the sources. reconstructed: assumptions were needed. */
+export type Fidelity = 'documented' | 'reconstructed'
 
 export interface StrategyMeta {
   id: string
-  name: string
-  author: string
-  discipline?: string
   fidelity: Fidelity
-  /** Regla en lenguaje claro, en español. */
-  rule: string
-  /** Supuestos y diferencias con el original. */
-  notes?: string
+  /** first: entered Axelrod's first tournament. extra: added for comparison. */
   tournament: 'first' | 'extra'
 }
 
 export interface StrategyDef {
   meta: StrategyMeta
-  /** Crea una instancia con estado nuevo para cada partida. */
+  /** Creates an instance with fresh state for each match. */
   create(): Strategy
 }

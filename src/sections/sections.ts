@@ -1,12 +1,13 @@
-export const SECTIONS = [
-  { id: 'dilema', title: 'El dilema' },
-  { id: 'torneo', title: 'El torneo de 1980' },
-  { id: 'estrategias', title: 'Las estrategias' },
-  { id: 'simulacion', title: 'Simulación del torneo' },
-  { id: 'analisis', title: 'Qué hace ganar a una estrategia' },
-  { id: 'evolucion', title: 'Evolución' },
-  { id: 'segundo-torneo', title: 'El segundo torneo' },
-  { id: 'fuentes', title: 'Fuentes y notas' },
+/** Article sections, in reading order. Titles and URL anchors live in the content layer. */
+export const SECTION_IDS = [
+  'dilemma',
+  'tournament',
+  'strategies',
+  'simulation',
+  'analysis',
+  'evolution',
+  'secondTournament',
+  'sources',
 ] as const
 
-export type SectionId = (typeof SECTIONS)[number]['id']
+export type SectionId = (typeof SECTION_IDS)[number]

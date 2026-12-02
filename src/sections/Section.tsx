@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react'
-import { SECTIONS, type SectionId } from './sections'
+import { sections } from '../content/es/page'
+import { SECTION_IDS, type SectionId } from './sections'
 
 export function Section({ id, children }: { id: SectionId; children: ReactNode }) {
-  const index = SECTIONS.findIndex((s) => s.id === id)
-  const { title } = SECTIONS[index]
+  const number = SECTION_IDS.indexOf(id) + 1
+  const { title, anchor } = sections[id]
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`}>
-        <span className="section-number">{String(index + 1).padStart(2, '0')}</span>
+    <section id={anchor} className="section" aria-labelledby={`${anchor}-title`}>
+      <h2 id={`${anchor}-title`}>
+        <span className="section-number">{String(number).padStart(2, '0')}</span>
         {title}
       </h2>
       {children}

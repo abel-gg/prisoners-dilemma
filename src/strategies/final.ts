@@ -1,9 +1,9 @@
 import type { Strategy } from '../engine/types'
 
 /**
- * Traiciona en las n últimas jugadas de la partida, como hacían algunas
- * estrategias del torneo de 1980 que conocían su longitud. La estrategia
- * interna se consulta siempre, para que su estado avance con normalidad.
+ * Defects on the last n moves of the match, as some 1980 entries did because
+ * they knew its length. The inner strategy is still consulted every turn so
+ * its state keeps advancing normally.
  */
 export function withFinalDefections(n: number, inner: Strategy): Strategy {
   return {

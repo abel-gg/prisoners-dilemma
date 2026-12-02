@@ -1,13 +1,13 @@
 export interface EcologyResult {
   ids: string[]
-  /** generations[g][i] = proporción de la estrategia i en la generación g (la 0 es la inicial). */
+  /** generations[g][i] = share of strategy i in generation g (0 is the initial one). */
   generations: number[][]
 }
 
 /**
- * Simulación ecológica de Axelrod (1984): en cada generación, la proporción de
- * cada estrategia crece en proporción a su puntuación media contra la población
- * actual (dinámica del replicador en tiempo discreto).
+ * Axelrod's (1984) ecological simulation: each generation, a strategy's share
+ * grows in proportion to its average score against the current population
+ * (discrete-time replicator dynamics).
  */
 export function runEcology(
   matrix: number[][],

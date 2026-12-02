@@ -1,16 +1,16 @@
-/** Generador pseudoaleatorio determinista: misma semilla, misma secuencia. */
+/** Deterministic pseudo-random generator: same seed, same sequence. */
 export interface Rng {
-  /** Número en [0, 1). */
+  /** Number in [0, 1). */
   next(): number
-  /** Cierto con probabilidad p. */
+  /** True with probability p. */
   chance(p: number): boolean
-  /** Número en [a, b). */
+  /** Number in [a, b). */
   uniform(a: number, b: number): number
-  /** Entero en [a, b], ambos incluidos. */
+  /** Integer in [a, b], both inclusive. */
   int(a: number, b: number): number
 }
 
-/** mulberry32: PRNG de 32 bits, rápido y con buena distribución para simulación. */
+/** mulberry32: fast 32-bit PRNG with a good distribution for simulation. */
 export function createRng(seed: number): Rng {
   let state = seed >>> 0
   const next = () => {
@@ -28,7 +28,7 @@ export function createRng(seed: number): Rng {
   }
 }
 
-/** Deriva una semilla estable (FNV-1a de 32 bits) a partir de varias partes. */
+/** Derives a stable seed (32-bit FNV-1a) from several parts. */
 export function deriveSeed(...parts: (number | string)[]): number {
   const text = parts.join('|')
   let hash = 0x811c9dc5

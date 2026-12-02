@@ -3,19 +3,10 @@ import type { Action, StrategyDef } from '../engine/types'
 const flip = (a: Action): Action => (a === 'C' ? 'D' : 'C')
 
 export const downing: StrategyDef = {
-  meta: {
-    id: 'downing',
-    name: 'Downing',
-    author: 'Leslie Downing',
-    fidelity: 'reconstruida',
-    rule: 'Trata al rival como una caja negra: estima la probabilidad de que coopere después de que ella coopere y después de que traicione, y elige en cada jugada la opción con mayor pago esperado. Empieza traicionando dos veces.',
-    notes:
-      'Reconstrucción de Axelrod-Python. Las dos traiciones iniciales proceden de una presentación externa, no del artículo. La forma de iniciar las estimaciones (una cooperación «fantasma» en la jugada 2) y los denominadores son supuestos de la biblioteca. Si los dos pagos esperados empatan, invierte su última jugada.',
-    tournament: 'first',
-  },
+  meta: { id: 'downing', fidelity: 'reconstructed', tournament: 'first' },
   create: () => {
-    let afterC = 0 // veces que el rival cooperó tras una cooperación mía
-    let afterD = 0 // veces que el rival cooperó tras una traición mía
+    let afterC = 0 // opponent cooperations following my cooperation
+    let afterD = 0 // opponent cooperations following my defection
     return {
       decide: ({ own, opp, payoffs }) => {
         const round = own.length + 1

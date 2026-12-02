@@ -27,7 +27,7 @@ function toInt(value: unknown, fallback: number): number {
 
 const clamp = (n: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, n))
 
-/** Convierte lo que llegue de la interfaz en parámetros válidos. */
+/** Turns whatever the UI sends into valid parameters. */
 export function normalizeParams(
   p: Partial<Record<keyof TournamentParams, unknown>>,
 ): TournamentParams {
@@ -59,16 +59,16 @@ export interface RankingEntry {
 export interface TournamentResult {
   params: TournamentParams
   ids: string[]
-  /** matrix[i][j] = puntuación media de i contra j por partida. */
+  /** matrix[i][j] = average score of i against j per match. */
   matrix: number[][]
-  /** nice[i]: la estrategia i nunca traicionó antes que su rival (sin contar las dos últimas jugadas). */
+  /** nice[i]: strategy i never defected before its opponent (ignoring the last two moves). */
   nice: boolean[]
   ranking: RankingEntry[]
-  /** Reproduce un duelo concreto, visto desde la estrategia a. */
+  /** Replays one specific match, seen from strategy a. */
   sampleMatch(a: string, b: string, repetition?: number): MatchResult
 }
 
-/** Semillas de un duelo: dependen solo de la semilla, la repetición y los dos ids. */
+/** Match seeds depend only on the seed, the repetition and the two ids. */
 function seedsFor(seed: number, repetition: number, a: string, b: string) {
   const [first, second] = a <= b ? [a, b] : [b, a]
   const seedFirst = deriveSeed(seed, repetition, first, second, 'A')
@@ -76,7 +76,7 @@ function seedsFor(seed: number, repetition: number, a: string, b: string) {
   return a <= b ? { seedA: seedFirst, seedB: seedSecond } : { seedA: seedSecond, seedB: seedFirst }
 }
 
-/** Primera jugada en la que se traiciona, o Infinity. */
+/** Index of the first defection, or Infinity. */
 function firstDefection(moves: Action[], limit: number): number {
   for (let t = 0; t < limit; t++) if (moves[t] === 'D') return t
   return Infinity
@@ -84,12 +84,12 @@ function firstDefection(moves: Action[], limit: number): number {
 
 export function runTournament(params: TournamentParams): TournamentResult {
   const { rounds, repetitions, seed, strategyIds: ids } = params
-  if (ids.length === 0) throw new Error('Selecciona al menos una estrategia')
+  if (ids.length === 0) throw new Error('At least one strategy is required')
   const defs = ids.map(getStrategy)
   const n = ids.length
   const matrix = Array.from({ length: n }, () => new Array<number>(n).fill(0))
   const nice = new Array<boolean>(n).fill(true)
-  // Las defecciones finales programadas (Tideman y Chieruzzi, Stein y Rapoport) no cuentan.
+  // Scheduled end-game defections (Tideman & Chieruzzi, Stein & Rapoport) do not count.
   const niceWindow = rounds > 2 ? rounds - 2 : rounds
 
   const play = (a: string, b: string, repetition: number) =>

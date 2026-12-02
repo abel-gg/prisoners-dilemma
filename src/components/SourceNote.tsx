@@ -1,3 +1,4 @@
+import { sourceNote } from '../content/es/page'
 import type { Source } from '../data/historical'
 
 interface Props {
@@ -6,8 +7,8 @@ interface Props {
   prefix?: string
 }
 
-/** Cita breve de la fuente de un dato, con aviso si no se ha podido verificar. */
-export function SourceNote({ source, verified = true, prefix = 'Fuente' }: Props) {
+/** Short citation for a figure, flagged when it could not be verified. */
+export function SourceNote({ source, verified = true, prefix = sourceNote.prefix }: Props) {
   return (
     <cite className="source">
       {prefix}:{' '}
@@ -18,7 +19,7 @@ export function SourceNote({ source, verified = true, prefix = 'Fuente' }: Props
       ) : (
         <span title={source.full}>{source.short}</span>
       )}
-      {!verified && <span className="unverified"> · dato pendiente de verificación</span>}
+      {!verified && <span className="unverified"> · {sourceNote.unverified}</span>}
     </cite>
   )
 }

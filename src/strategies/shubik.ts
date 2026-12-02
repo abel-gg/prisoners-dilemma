@@ -1,16 +1,7 @@
 import type { StrategyDef } from '../engine/types'
 
 export const shubik: StrategyDef = {
-  meta: {
-    id: 'shubik',
-    name: 'Shubik',
-    author: 'Martin Shubik',
-    fidelity: 'documentada',
-    rule: 'Coopera mientras el rival coopere. Si el rival traiciona cuando ella había cooperado, responde con una racha de traiciones que se alarga una jugada cada vez: una la primera vez, dos la segunda, y así sucesivamente. Después vuelve a cooperar.',
-    notes:
-      'Durante una racha de represalia ignora lo que haga el rival. Interpretación de la descripción de Shubik (1970) según la reconstrucción de Axelrod-Python.',
-    tournament: 'first',
-  },
+  meta: { id: 'shubik', fidelity: 'documented', tournament: 'first' },
   create: () => {
     let retaliating = false
     let retaliationLength = 0

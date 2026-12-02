@@ -1,6 +1,6 @@
 /**
- * Función de error complementaria. Aproximación 7.1.26 de Abramowitz y Stegun
- * (error absoluto < 1,5·10⁻⁷), suficiente para comparar con un umbral de 0,05.
+ * Complementary error function, Abramowitz & Stegun approximation 7.1.26
+ * (absolute error < 1.5e-7), enough to compare against a 0.05 threshold.
  */
 function erfc(x: number): number {
   const z = Math.abs(x)
@@ -13,9 +13,9 @@ function erfc(x: number): number {
 }
 
 /**
- * p-valor de la prueba chi-cuadrado de bondad de ajuste a un reparto 50/50
- * entre cooperaciones y traiciones (1 grado de libertad), como hacen
- * Graaskamp y Stein y Rapoport para detectar un rival aleatorio.
+ * p-value of the chi-squared goodness-of-fit test against a 50/50 split of
+ * cooperations and defections (1 degree of freedom), as used by Graaskamp and
+ * by Stein & Rapoport to detect a random opponent.
  */
 export function chiSquarePValue(cooperations: number, defections: number): number {
   const n = cooperations + defections

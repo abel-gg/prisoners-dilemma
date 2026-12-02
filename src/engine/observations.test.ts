@@ -3,38 +3,50 @@ import { deriveObservations } from './observations'
 import { runTournament } from './tournament'
 import { FIRST_TOURNAMENT } from '../strategies/registry'
 
-test('identifica a la ganadora y dice si es amable', () => {
+const firstIds = FIRST_TOURNAMENT.map((s) => s.meta.id)
+
+test('reports the winner and whether it is nice', () => {
   const r = runTournament({
     rounds: 200,
     repetitions: 1,
     seed: 1,
     strategyIds: ['tit-for-tat', 'all-d', 'all-c'],
   })
-  const obs = deriveObservations(r)
-  const winner = obs.find((o) => o.id === 'winner')!
-  expect(winner.text).toContain('Siempre traiciona (ALL-D)')
-  expect(winner.text).toContain('no es amable')
+  expect(deriveObservations(r)).toContainEqual({
+    kind: 'winner',
+    id: 'all-d',
+    score: 468,
+    nice: false,
+  })
 })
 
-test('con el torneo completo comenta cuántas de las 8 primeras son amables', () => {
+test('with at least 8 entries, counts the nice strategies in the top 8', () => {
+  const r = runTournament({ rounds: 200, repetitions: 1, seed: 1, strategyIds: firstIds })
+  const top8 = deriveObservations(r).find((o) => o.kind === 'top8Nice')
+  expect(top8).toBeDefined()
+  if (top8?.kind === 'top8Nice') {
+    expect(top8.niceCount).toBeGreaterThanOrEqual(0)
+    expect(top8.niceCount).toBeLessThanOrEqual(8)
+  }
+})
+
+test('with fewer than 8 entries, there is no top-8 observation', () => {
   const r = runTournament({
     rounds: 200,
     repetitions: 1,
     seed: 1,
-    strategyIds: FIRST_TOURNAMENT.map((s) => s.meta.id),
+    strategyIds: ['tit-for-tat', 'all-d'],
   })
-  const obs = deriveObservations(r)
-  expect(obs.find((o) => o.id === 'top8-nice')).toBeDefined()
-  expect(obs.every((o) => o.text.trim().length > 0)).toBe(true)
+  expect(deriveObservations(r).some((o) => o.kind === 'top8Nice')).toBe(false)
 })
 
-test('con los parámetros de 1980 compara con la clasificación publicada', () => {
-  const r = runTournament({
-    rounds: 200,
-    repetitions: 5,
-    seed: 1980,
-    strategyIds: FIRST_TOURNAMENT.map((s) => s.meta.id),
-  })
-  const obs = deriveObservations(r)
-  expect(obs.find((o) => o.id === 'vs-published')?.text).toContain('Tit for Tat')
+test('with the 1980 setup, compares against the published ranking', () => {
+  const r = runTournament({ rounds: 200, repetitions: 5, seed: 1980, strategyIds: firstIds })
+  const vs = deriveObservations(r).find((o) => o.kind === 'vsPublished')
+  expect(vs).toMatchObject({ kind: 'vsPublished', total: 15 })
+})
+
+test('with other parameters, does not compare against the published ranking', () => {
+  const r = runTournament({ rounds: 100, repetitions: 5, seed: 1980, strategyIds: firstIds })
+  expect(deriveObservations(r).some((o) => o.kind === 'vsPublished')).toBe(false)
 })

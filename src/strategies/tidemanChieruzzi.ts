@@ -5,21 +5,21 @@ import { withFinalDefections } from './final'
 export interface FreshStartInput {
   currentRound: number
   lastFreshStart: number
-  /** Mis puntos menos los del rival. */
+  /** My score minus the opponent's. */
   scoreDiff: number
   matchLength: number
   oppLastMove: Action
-  /** Traiciones del rival contadas desde el último nuevo comienzo. */
+  /** Opponent defections counted since the last fresh start. */
   rememberedDefections: number
-  /** Jugadas totales del rival hasta ahora. */
+  /** Total opponent moves so far. */
   oppMovesSoFar: number
 }
 
 /**
- * Condiciones del «nuevo comienzo»: ir 10 puntos por delante, que el rival
- * acabe de cooperar, que queden al menos 10 jugadas, que hayan pasado 20 desde
- * el anterior y que las traiciones del rival se alejen 3 desviaciones típicas
- * de un reparto 50/50.
+ * Fresh-start conditions: at least 10 points ahead, the opponent just
+ * cooperated, at least 10 moves left, at least 20 moves since the previous
+ * fresh start, and the opponent's defections at least 3 standard deviations
+ * away from a 50/50 split.
  */
 export function freshStartAllowed(x: FreshStartInput): boolean {
   const spacingOk = x.lastFreshStart === 0 || x.currentRound - x.lastFreshStart >= 20
@@ -35,16 +35,7 @@ export function freshStartAllowed(x: FreshStartInput): boolean {
 }
 
 export const tidemanChieruzzi: StrategyDef = {
-  meta: {
-    id: 'tideman-chieruzzi',
-    name: 'Tideman y Chieruzzi',
-    author: 'T. Nicolaus Tideman y Paula Chieruzzi',
-    fidelity: 'reconstruida',
-    rule: 'Juega como Tit for Tat, pero responde a cada nueva traición con una racha de represalia una jugada más larga que la anterior. Si va ganando claramente y el rival parece dispuesto a cooperar, le ofrece un «nuevo comienzo»: coopera dos veces y olvida el historial de represalias. Traiciona en las dos últimas jugadas.',
-    notes:
-      'Reconstrucción interpretada por Axelrod-Python. Nuevo comienzo: ir al menos 10 puntos por delante, que el rival acabe de cooperar, que falten al menos 10 jugadas, que hayan pasado 20 desde el anterior y que el número de traiciones del rival se aleje 3 desviaciones típicas de un reparto 50/50. Como en la biblioteca, el recuento de traiciones se reinicia en cada nuevo comienzo, pero el número de jugadas usado en la prueba es el total.',
-    tournament: 'first',
-  },
+  meta: { id: 'tideman-chieruzzi', fidelity: 'reconstructed', tournament: 'first' },
   create: () => {
     let retaliating = false
     let retaliationLength = 0

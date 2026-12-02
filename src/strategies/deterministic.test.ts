@@ -12,7 +12,7 @@ const D: Action = 'D'
 const alternating = (n: number): Action[] => Array.from({ length: n }, (_, i) => (i % 2 ? D : C))
 
 describe('Shubik', () => {
-  test('la represalia se alarga una jugada cada vez', () => {
+  test('each retaliation run is one move longer', () => {
     expect(playAgainst(shubik, [C, D, C, C, D, C, C, C], { rounds: 8 })).toEqual([
       C,
       C,
@@ -27,47 +27,47 @@ describe('Shubik', () => {
 })
 
 describe('Nydegger', () => {
-  test('nydeggerScore pondera las tres últimas jugadas con 16, 4 y 1', () => {
+  test('nydeggerScore weights the last three rounds by 16, 4 and 1', () => {
     expect(nydeggerScore([C, C, C], [C, C, D])).toBe(32)
     expect(nydeggerScore([D, C, C], [C, C, C])).toBe(1)
     expect(nydeggerScore([D, D, D], [D, D, D])).toBe(63)
   })
 
-  test('en la jugada 3 traiciona si el rival abrió con D, C', () => {
+  test('defects on move 3 if the opponent opened D, C', () => {
     expect(playAgainst(nydegger, [D, C, C], { rounds: 3 })[2]).toBe(D)
   })
 
-  test('contra ALL-D: C, D, D y después coopera (A = 62, 47, 43, 42 no están en la lista)', () => {
+  test('vs ALL-D: C, D, D, then cooperates (A = 62, 47, 43, 42 are not in the list)', () => {
     expect(playAgainst(nydegger, [D], { rounds: 8 })).toEqual([C, D, D, C, C, C, C, C])
   })
 })
 
 describe('Downing (original)', () => {
-  test('contra ALL-C abre con D, D, C, D, D', () => {
+  test('vs ALL-C opens D, D, C, D, D', () => {
     expect(playAgainst(downing, [C], { rounds: 5 })).toEqual([D, D, C, D, D])
   })
 })
 
-describe('Downing revisado', () => {
-  test('contra ALL-C coopera siempre', () => {
+describe('Revised Downing', () => {
+  test('vs ALL-C always cooperates', () => {
     expect(playAgainst(revisedDowning, [C], { rounds: 50 }).every((m) => m === C)).toBe(true)
   })
 
-  test('contra ALL-D: C, C y después D siempre', () => {
+  test('vs ALL-D: C, C, then always D', () => {
     const moves = playAgainst(revisedDowning, [D], { rounds: 50 })
     expect(moves.slice(0, 5)).toEqual([C, C, D, D, D])
     expect(moves.slice(2).every((m) => m === D)).toBe(true)
   })
 })
 
-describe('Stein y Rapoport', () => {
-  test('contra ALL-C coopera hasta las dos últimas jugadas', () => {
+describe('Stein & Rapoport', () => {
+  test('vs ALL-C cooperates until the last two moves', () => {
     const moves = playAgainst(steinRapoport, [C], { rounds: 200 })
     expect(moves.slice(0, 198).every((m) => m === C)).toBe(true)
     expect(moves.slice(198)).toEqual([D, D])
   })
 
-  test('contra un rival alterno lo detecta como aleatorio y traiciona de la 15 a la 30', () => {
+  test('detects an alternating opponent as random and defects on moves 15 to 30', () => {
     const moves = playAgainst(steinRapoport, alternating(200), { rounds: 200 })
     expect(moves.slice(14, 30).every((m) => m === D)).toBe(true)
   })

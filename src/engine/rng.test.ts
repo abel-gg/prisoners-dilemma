@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { createRng, deriveSeed } from './rng'
 
 describe('createRng', () => {
-  test('la misma semilla produce la misma secuencia', () => {
+  test('same seed, same sequence', () => {
     const a = createRng(42)
     const b = createRng(42)
     const seqA = Array.from({ length: 100 }, () => a.next())
@@ -10,7 +10,7 @@ describe('createRng', () => {
     expect(seqA).toEqual(seqB)
   })
 
-  test('semillas distintas producen secuencias distintas', () => {
+  test('different seeds, different sequences', () => {
     const a = createRng(1)
     const b = createRng(2)
     const seqA = Array.from({ length: 20 }, () => a.next())
@@ -18,7 +18,7 @@ describe('createRng', () => {
     expect(seqA).not.toEqual(seqB)
   })
 
-  test('next() devuelve valores en [0, 1)', () => {
+  test('next() returns values in [0, 1)', () => {
     const rng = createRng(7)
     for (let i = 0; i < 10_000; i++) {
       const x = rng.next()
@@ -27,7 +27,7 @@ describe('createRng', () => {
     }
   })
 
-  test('chance(0) nunca es cierto y chance(1) siempre lo es', () => {
+  test('chance(0) is never true and chance(1) is always true', () => {
     const rng = createRng(3)
     for (let i = 0; i < 1000; i++) {
       expect(rng.chance(0)).toBe(false)
@@ -35,7 +35,7 @@ describe('createRng', () => {
     }
   })
 
-  test('int(5, 15) cubre ambos extremos y nada fuera de ellos', () => {
+  test('int(5, 15) covers both bounds and nothing outside them', () => {
     const rng = createRng(11)
     const seen = new Set<number>()
     for (let i = 0; i < 10_000; i++) {
@@ -49,7 +49,7 @@ describe('createRng', () => {
     expect(seen.has(15)).toBe(true)
   })
 
-  test('uniform(a, b) queda en [a, b)', () => {
+  test('uniform(a, b) stays in [a, b)', () => {
     const rng = createRng(5)
     for (let i = 0; i < 1000; i++) {
       const x = rng.uniform(0.3, 0.7)
@@ -60,12 +60,12 @@ describe('createRng', () => {
 })
 
 describe('deriveSeed', () => {
-  test('es estable y depende del orden de las partes', () => {
+  test('is stable and depends on the order of its parts', () => {
     expect(deriveSeed(1, 'tft', 'random')).toBe(deriveSeed(1, 'tft', 'random'))
     expect(deriveSeed(1, 'tft', 'random')).not.toBe(deriveSeed(1, 'random', 'tft'))
   })
 
-  test('devuelve un entero sin signo de 32 bits', () => {
+  test('returns an unsigned 32-bit integer', () => {
     const s = deriveSeed(1980, 0, 'a', 'b', 'A')
     expect(Number.isInteger(s)).toBe(true)
     expect(s).toBeGreaterThanOrEqual(0)

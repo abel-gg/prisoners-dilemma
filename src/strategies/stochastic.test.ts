@@ -15,14 +15,14 @@ const D: Action = 'D'
 const rate = (moves: Action[]) => moves.filter((m) => m === C).length / moves.length
 
 describe('Feld', () => {
-  test('la probabilidad de cooperar baja linealmente de 1 a 0,5 en 200 jugadas', () => {
+  test('cooperation probability decays linearly from 1 to 0.5 over 200 moves', () => {
     expect(feldCoopProbability(0)).toBe(1)
     expect(feldCoopProbability(1)).toBeCloseTo(0.9975, 10)
     expect(feldCoopProbability(200)).toBeCloseTo(0.5, 10)
     expect(feldCoopProbability(300)).toBe(0.5)
   })
 
-  test('tras una traición del rival siempre traiciona', () => {
+  test('always defects after an opponent defection', () => {
     const moves = playAgainst(feld, [D], { rounds: 100 })
     expect(moves[0]).toBe(C)
     expect(moves.slice(1).every((m) => m === D)).toBe(true)
@@ -30,11 +30,11 @@ describe('Feld', () => {
 })
 
 describe('Grofman', () => {
-  test('contra ALL-C coopera siempre', () => {
+  test('vs ALL-C always cooperates', () => {
     expect(playAgainst(grofman, [C], { rounds: 200 }).every((m) => m === C)).toBe(true)
   })
 
-  test('si las últimas jugadas difieren, coopera con probabilidad 2/7', () => {
+  test('when the last moves differ, cooperates with probability 2/7', () => {
     const rng = createRng(99)
     let cooperations = 0
     const n = 10_000
@@ -55,13 +55,13 @@ describe('Grofman', () => {
 })
 
 describe('Joss', () => {
-  test('contra ALL-D: C y después siempre D', () => {
+  test('vs ALL-D: C, then always D', () => {
     const moves = playAgainst(joss, [D], { rounds: 50 })
     expect(moves[0]).toBe(C)
     expect(moves.slice(1).every((m) => m === D)).toBe(true)
   })
 
-  test('contra ALL-C coopera alrededor del 90 % de las veces', () => {
+  test('vs ALL-C cooperates about 90% of the time', () => {
     const r = rate(playAgainst(joss, [C], { rounds: 10_000, seed: 5 }))
     expect(r).toBeGreaterThan(0.88)
     expect(r).toBeLessThan(0.92)
@@ -69,21 +69,21 @@ describe('Joss', () => {
 })
 
 describe('Tullock', () => {
-  test('contra ALL-D: coopera 11 jugadas y después traiciona siempre', () => {
+  test('vs ALL-D: cooperates for 11 moves, then always defects', () => {
     const moves = playAgainst(tullock, [D], { rounds: 100 })
     expect(moves.slice(0, 11).every((m) => m === C)).toBe(true)
     expect(moves.slice(11).every((m) => m === D)).toBe(true)
   })
 
-  test('contra ALL-C coopera alrededor del 90 % tras la jugada 11', () => {
+  test('vs ALL-C cooperates about 90% of the time after move 11', () => {
     const r = rate(playAgainst(tullock, [C], { rounds: 2000, seed: 8 }).slice(11))
     expect(r).toBeGreaterThan(0.88)
     expect(r).toBeLessThan(0.92)
   })
 })
 
-describe('Anónimo', () => {
-  test('coopera en torno a la mitad de las veces', () => {
+describe('Anonymous', () => {
+  test('cooperates about half the time', () => {
     const r = rate(playAgainst(anonymous, [C], { rounds: 10_000, seed: 21 }))
     expect(r).toBeGreaterThan(0.47)
     expect(r).toBeLessThan(0.53)
@@ -91,28 +91,25 @@ describe('Anónimo', () => {
 })
 
 describe('Graaskamp', () => {
-  test('contra ALL-C: las 56 primeras son C salvo la 51', () => {
+  test('vs ALL-C: the first 56 moves are C except move 51', () => {
     const moves = playAgainst(graaskamp, [C], { rounds: 200 })
     const expected = Array.from({ length: 56 }, (_, i) => (i === 50 ? D : C))
     expect(moves.slice(0, 56)).toEqual(expected)
   })
 
-  test('contra un rival alterno lo considera aleatorio y traiciona de la 57 a la 200', () => {
+  test('treats an alternating opponent as random and defects on moves 57 to 200', () => {
     const opp: Action[] = Array.from({ length: 200 }, (_, i) => (i % 2 ? D : C))
     const moves = playAgainst(graaskamp, opp, { rounds: 200 })
     expect(moves.slice(56).every((m) => m === D)).toBe(true)
   })
 })
 
-describe('reproducibilidad', () => {
+describe('reproducibility', () => {
   const all: StrategyDef[] = [feld, grofman, joss, tullock, anonymous, graaskamp]
-  test.each(all.map((s) => [s.meta.name, s] as const))(
-    '%s: misma semilla, misma secuencia',
-    (_, s) => {
-      const opp: Action[] = Array.from({ length: 200 }, (_, i) => (i % 3 ? C : D))
-      expect(playAgainst(s, opp, { rounds: 200, seed: 77 })).toEqual(
-        playAgainst(s, opp, { rounds: 200, seed: 77 }),
-      )
-    },
-  )
+  test.each(all.map((s) => [s.meta.id, s] as const))('%s: same seed, same sequence', (_, s) => {
+    const opp: Action[] = Array.from({ length: 200 }, (_, i) => (i % 3 ? C : D))
+    expect(playAgainst(s, opp, { rounds: 200, seed: 77 })).toEqual(
+      playAgainst(s, opp, { rounds: 200, seed: 77 }),
+    )
+  })
 })

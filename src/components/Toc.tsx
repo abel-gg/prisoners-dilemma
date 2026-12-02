@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
-import { SECTIONS } from '../sections/sections'
+import { page, sections } from '../content/es/page'
+import { SECTION_IDS } from '../sections/sections'
 
-/** Índice con la sección visible marcada. */
+const anchors = SECTION_IDS.map((id) => sections[id].anchor)
+
+/** Table of contents that highlights the section currently in view. */
 export function Toc() {
-  const [current, setCurrent] = useState<string>(SECTIONS[0].id)
+  const [current, setCurrent] = useState<string>(anchors[0])
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return
@@ -14,24 +17,27 @@ export function Toc() {
       },
       { rootMargin: '0px 0px -70% 0px' },
     )
-    for (const s of SECTIONS) {
-      const el = document.getElementById(s.id)
+    for (const anchor of anchors) {
+      const el = document.getElementById(anchor)
       if (el) observer.observe(el)
     }
     return () => observer.disconnect()
   }, [])
 
   return (
-    <nav className="toc" aria-label="Índice">
-      <p className="toc-title">Índice</p>
+    <nav className="toc" aria-label={page.tocLabel}>
+      <p className="toc-title">{page.tocTitle}</p>
       <ol>
-        {SECTIONS.map((s) => (
-          <li key={s.id}>
-            <a href={`#${s.id}`} aria-current={current === s.id ? 'true' : undefined}>
-              {s.title}
-            </a>
-          </li>
-        ))}
+        {SECTION_IDS.map((id) => {
+          const { anchor, title } = sections[id]
+          return (
+            <li key={id}>
+              <a href={`#${anchor}`} aria-current={current === anchor ? 'true' : undefined}>
+                {title}
+              </a>
+            </li>
+          )
+        })}
       </ol>
     </nav>
   )

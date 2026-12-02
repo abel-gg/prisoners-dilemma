@@ -11,7 +11,7 @@
     "test:watch": "vitest",
     "lint": "oxlint",
     "format": "prettier --write .",
-    "reproducir": "tsx scripts/reproducir.ts"
+    "reproduce": "tsx scripts/reproduce.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

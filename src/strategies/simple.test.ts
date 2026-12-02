@@ -13,32 +13,32 @@ const C: Action = 'C'
 const D: Action = 'D'
 
 describe('Tit for Tat', () => {
-  test('empieza cooperando y copia la jugada anterior del rival', () => {
+  test('cooperates first, then copies the opponent', () => {
     expect(playAgainst(titForTat, [C, D, D, C, C], { rounds: 5 })).toEqual([C, C, D, D, C])
   })
 })
 
 describe('Friedman (Grudger)', () => {
-  test('tras la primera traición del rival, traiciona siempre', () => {
+  test('after the first opponent defection, always defects', () => {
     expect(playAgainst(grudger, [C, D, C, C], { rounds: 4 })).toEqual([C, C, D, D])
   })
 })
 
 describe('Davis', () => {
-  test('coopera 10 jugadas y luego castiga cualquier traición pasada', () => {
+  test('cooperates for 10 moves, then punishes any past defection', () => {
     const opp: Action[] = Array.from({ length: 30 }, (_, i) => (i === 2 ? D : C))
     const moves = playAgainst(davis, opp, { rounds: 30 })
     expect(moves.slice(0, 10).every((m) => m === C)).toBe(true)
     expect(moves.slice(10).every((m) => m === D)).toBe(true)
   })
 
-  test('contra un rival que siempre coopera, siempre coopera', () => {
+  test('always cooperates against an always-cooperating opponent', () => {
     expect(playAgainst(davis, [C], { rounds: 50 }).every((m) => m === C)).toBe(true)
   })
 })
 
 describe('Tit for Two Tats', () => {
-  test('solo traiciona tras dos traiciones seguidas del rival', () => {
+  test('defects only after two consecutive opponent defections', () => {
     expect(playAgainst(titForTwoTats, [D, C, D, D, C, C], { rounds: 6 })).toEqual([
       C,
       C,
@@ -51,7 +51,7 @@ describe('Tit for Two Tats', () => {
 })
 
 describe('Random', () => {
-  test('coopera aproximadamente la mitad de las veces', () => {
+  test('cooperates about half the time', () => {
     const moves = playAgainst(random, [C], { rounds: 10_000, seed: 123 })
     const rate = moves.filter((m) => m === C).length / moves.length
     expect(rate).toBeGreaterThan(0.48)
@@ -59,8 +59,8 @@ describe('Random', () => {
   })
 })
 
-describe('ALL-C y ALL-D', () => {
-  test('siempre cooperan o siempre traicionan', () => {
+describe('ALL-C and ALL-D', () => {
+  test('always cooperate or always defect', () => {
     expect(playAgainst(allC, [D], { rounds: 5 })).toEqual([C, C, C, C, C])
     expect(playAgainst(allD, [C], { rounds: 5 })).toEqual([D, D, D, D, D])
   })

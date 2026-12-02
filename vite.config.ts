@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  // Rutas relativas: el build funciona en cualquier hosting estático y en subrutas.
+  // Relative asset paths: the build works on any static host and under sub-paths.
   base: './',
   plugins: [react()],
   test: {
