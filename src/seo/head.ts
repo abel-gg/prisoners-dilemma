@@ -23,7 +23,6 @@ function alternates(siteUrl: string): string[] {
   ]
 }
 
-/** Head tags for one language version of the page. */
 export function buildHead(locale: Locale, siteUrl: string): string {
   const copy = DICTIONARIES[locale]
   const url = pageUrl(siteUrl, locale)

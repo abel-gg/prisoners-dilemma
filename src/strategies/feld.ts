@@ -4,7 +4,6 @@ const START = 1
 const END = 0.5
 const ROUNDS_OF_DECAY = 200
 
-/** Probability of cooperating after an opponent cooperation, with t moves already played. */
 export function feldCoopProbability(t: number): number {
   const slope = (END - START) / ROUNDS_OF_DECAY
   return Math.max(START + slope * t, END)

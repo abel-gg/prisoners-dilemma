@@ -5,13 +5,11 @@ import { withFinalDefections } from './final'
 export interface FreshStartInput {
   currentRound: number
   lastFreshStart: number
-  /** My score minus the opponent's. */
   scoreDiff: number
   matchLength: number
   oppLastMove: Action
   /** Opponent defections counted since the last fresh start. */
   rememberedDefections: number
-  /** Total opponent moves so far. */
   oppMovesSoFar: number
 }
 

@@ -8,7 +8,6 @@ export type Observation =
   | { kind: 'top8Nice'; niceCount: number; firstNotNice?: { id: string; rank: number } }
   | { kind: 'vsPublished'; titForTatRank: number; sameRankCount: number; total: number }
 
-/** True when the run used exactly the 1980 setup (same entries, rounds and repetitions). */
 export function isOriginalSetup(r: TournamentResult): boolean {
   const original = new Set(FIRST_TOURNAMENT.map((s) => s.meta.id))
   return (
@@ -19,7 +18,6 @@ export function isOriginalSetup(r: TournamentResult): boolean {
   )
 }
 
-/** Observations that hold for any result, without assuming who wins. */
 export function deriveObservations(r: TournamentResult): Observation[] {
   const isNice = (id: string) => r.nice[r.ids.indexOf(id)]
   const obs: Observation[] = []

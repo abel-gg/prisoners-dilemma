@@ -9,7 +9,6 @@ import { PayoffMatrix } from './PayoffMatrix'
 
 /** None of the offered opponents reads the match length; it only has to exceed any real game. */
 const OPEN_ENDED_LENGTH = 10_000
-/** Tape slots before it starts scrolling with the game. */
 const TAPE_SLOTS = 30
 
 export function PlayRound() {
@@ -21,7 +20,6 @@ export function PlayRound() {
   const [theirs, setTheirs] = useState<Action[]>([])
   const [finished, setFinished] = useState(false)
 
-  // A fresh opponent instance and generator for every game.
   const opponent = useMemo(
     () => ({
       player: getStrategy(opponentId).create(),

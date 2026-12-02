@@ -157,7 +157,6 @@
   }
 }
 
-/* Sections: full-width bands. Title on top; text and its companion side by side. */
 .band {
   padding: clamp(40px, 5vw, 72px) var(--gutter);
   border-top: 1px solid var(--line);

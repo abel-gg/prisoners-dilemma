@@ -1,4 +1,3 @@
-/* Payoff matrix: four colour fields separated by ink. */
 .matrix {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -113,7 +112,6 @@
   }
 }
 
-/* Duel tape: one stripe per move, inspectable by pointer or keyboard. */
 .tape {
   --tape-h: 40px;
   display: grid;
@@ -248,7 +246,6 @@
   transform: translateX(calc(-100% + 12px));
 }
 
-/* Sources */
 .source {
   font-size: 13px;
   font-style: normal;
@@ -350,7 +347,6 @@
   background-color: var(--field);
 }
 
-/* Segmented controls: language (links) and theme (buttons). */
 .segmented a {
   color: inherit;
   text-decoration: none;
@@ -381,7 +377,6 @@
   color: var(--ground);
 }
 
-/* Navigation links read as links. */
 .hero-nav a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -392,7 +387,6 @@
   text-decoration-thickness: 2px;
 }
 
-/* Play: a tool panel with a fine ink edge. */
 .play {
   border: 1px solid var(--line);
   padding: clamp(18px, 2vw, 28px);

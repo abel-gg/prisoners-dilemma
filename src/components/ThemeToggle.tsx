@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { useCopy } from '../i18n/LocaleProvider'
 import { applyTheme, currentTheme, THEME_STORAGE_KEY, THEMES, type Theme } from '../theme/theme'
 
-/** Light/dark switch. The initial theme is set before render by a script in index.html. */
 export function ThemeToggle() {
   const copy = useCopy().page.theme
   // Unknown during prerender; read from the document once mounted so hydration matches.

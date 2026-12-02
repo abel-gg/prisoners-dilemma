@@ -1,9 +1,7 @@
 import type { Action, StrategyDef } from '../engine/types'
 
-/** Values of A for which Nydegger defects. */
 const DEFECT_ON = new Set([1, 6, 7, 17, 22, 23, 26, 29, 30, 31, 33, 38, 39, 45, 49, 54, 55, 58, 61])
 
-/** Value of a round given (my move, opponent's move). */
 function value(own: Action, opp: Action): number {
   if (own === 'C') return opp === 'C' ? 0 : 2
   return opp === 'C' ? 1 : 3

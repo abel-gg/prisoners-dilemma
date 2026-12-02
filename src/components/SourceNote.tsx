@@ -7,7 +7,6 @@ interface Props {
   prefix?: string
 }
 
-/** Short citation for a figure, flagged when it could not be verified. */
 export function SourceNote({ source, verified = true, prefix }: Props) {
   const { sourceNote } = useCopy()
   return (

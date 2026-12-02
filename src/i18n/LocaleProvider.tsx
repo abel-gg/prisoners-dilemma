@@ -30,5 +30,4 @@ export function useLocale(): LocaleContextValue {
   return ctx
 }
 
-/** Shortcut for components that only read text. */
 export const useCopy = (): Copy => useLocale().copy

@@ -21,7 +21,6 @@ export function Inline({ text }: { text: string }) {
   return <>{parts.map((p, i) => (typeof p === 'string' ? <Fragment key={i}>{p}</Fragment> : p))}</>
 }
 
-/** A run of paragraphs from the content layer. */
 export function Prose({ paragraphs }: { paragraphs: readonly string[] }) {
   return (
     <>

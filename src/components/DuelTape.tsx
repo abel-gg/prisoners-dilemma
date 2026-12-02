@@ -6,7 +6,6 @@ import { useCopy } from '../i18n/LocaleProvider'
 interface Row {
   label: string
   moves: readonly Action[]
-  /** Test hook for the individual marks. */
   testId?: string
 }
 
@@ -19,13 +18,11 @@ interface Props {
   ariaLabel: string
 }
 
-/** Maps a pointer position along the strip to a move slot. */
 export function indexFromPointer(x: number, width: number, slots: number): number {
   if (width <= 0) return 0
   return Math.min(slots - 1, Math.max(0, Math.floor((x / width) * slots)))
 }
 
-/** Axis marks: first and last move, plus every 50th in long matches. */
 function ticksFor(count: number, firstMove: number): number[] {
   const marks = new Set([0, count - 1])
   if (count >= 100) for (let i = 49; i < count - 1; i += 50) marks.add(i)
@@ -35,7 +32,6 @@ function ticksFor(count: number, firstMove: number): number[] {
     .map((i) => i + firstMove)
 }
 
-/** A match drawn as two strips of stripes, one per move: blue cooperates, red defects. */
 export function DuelTape({ rows, slots, firstMove = 1, ariaLabel }: Props) {
   const copy = useCopy().tape
   const count = rows[0].moves.length

@@ -14,6 +14,5 @@ export const SECOND_TOURNAMENT = {
   /** Match length was drawn at random to remove end-game effects. */
   randomMatchLength: { value: true, source: SOURCES.rapoport2015, verified: true },
   winner: { value: 'tit-for-tat', source: SOURCES.rapoport2015, verified: true },
-  /** Rank of Tit for Two Tats, entered by John Maynard Smith. */
   titForTwoTatsRank: { value: 24, source: SOURCES.axelrodPython, verified: true },
 } satisfies Record<string, PublishedFact<unknown>>

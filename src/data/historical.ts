@@ -1,9 +1,7 @@
 import { AXELROD_PAYOFFS, type Payoffs } from '../engine/payoffs'
 
 export interface Source {
-  /** Short reference shown next to a figure. */
   short: string
-  /** Full bibliographic reference. */
   full: string
   url?: string
 }

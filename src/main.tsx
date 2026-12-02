@@ -15,7 +15,6 @@ function storedLocale(): string | null {
   }
 }
 
-// Built pages live at /es/ and /en/; the dev server serves the app at / as well.
 const locale =
   localeFromPath(location.pathname) ??
   detectLocale(storedLocale(), navigator.languages ?? [navigator.language])

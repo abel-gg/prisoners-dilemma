@@ -13,7 +13,6 @@ function getSnapshot() {
   return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(QUERY).matches
 }
 
-/** Cierto si el sistema pide reducir el movimiento: las animaciones se sustituyen por estados finales. */
 export function useReducedMotion(): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, () => false)
 }

@@ -11,14 +11,12 @@ const CELLS: [Action, Action][] = [
 const SYMBOL = { CC: 'R', CD: 'S', DC: 'T', DD: 'P' } as const
 
 interface Props {
-  /** Cell to highlight: [your move, opponent's move]. */
   highlight?: [Action, Action]
   size?: 'poster' | 'small'
   /** Changes on every move, so the highlight animation replays even if the result repeats. */
   pulseKey?: number
 }
 
-/** The 2×2 payoff matrix drawn as four colour fields. */
 export function PayoffMatrix({ highlight, size = 'poster', pulseKey = 0 }: Props) {
   const copy = useCopy().matrix
   return (

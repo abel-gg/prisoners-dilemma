@@ -38,7 +38,6 @@ export const FIRST_TOURNAMENT: StrategyDef[] = [
   random,
 ]
 
-/** Strategies that did not enter the first tournament, for comparison. */
 export const EXTRAS: StrategyDef[] = [titForTwoTats, revisedDowning, allC, allD]
 
 const BY_ID = new Map([...FIRST_TOURNAMENT, ...EXTRAS].map((s) => [s.meta.id, s]))

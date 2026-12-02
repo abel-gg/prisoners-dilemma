@@ -1,10 +1,6 @@
-/** Deterministic pseudo-random generator: same seed, same sequence. */
 export interface Rng {
-  /** Number in [0, 1). */
   next(): number
-  /** True with probability p. */
   chance(p: number): boolean
-  /** Number in [a, b). */
   uniform(a: number, b: number): number
   /** Integer in [a, b], both inclusive. */
   int(a: number, b: number): number

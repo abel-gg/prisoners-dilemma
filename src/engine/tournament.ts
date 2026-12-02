@@ -27,7 +27,6 @@ function toInt(value: unknown, fallback: number): number {
 
 const clamp = (n: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, n))
 
-/** Turns whatever the UI sends into valid parameters. */
 export function normalizeParams(
   p: Partial<Record<keyof TournamentParams, unknown>>,
 ): TournamentParams {
@@ -64,7 +63,6 @@ export interface TournamentResult {
   /** nice[i]: strategy i never defected before its opponent (ignoring the last two moves). */
   nice: boolean[]
   ranking: RankingEntry[]
-  /** Replays one specific match, seen from strategy a. */
   sampleMatch(a: string, b: string, repetition?: number): MatchResult
 }
 
@@ -76,7 +74,6 @@ function seedsFor(seed: number, repetition: number, a: string, b: string) {
   return a <= b ? { seedA: seedFirst, seedB: seedSecond } : { seedA: seedSecond, seedB: seedFirst }
 }
 
-/** Index of the first defection, or Infinity. */
 function firstDefection(moves: Action[], limit: number): number {
   for (let t = 0; t < limit; t++) if (moves[t] === 'D') return t
   return Infinity
