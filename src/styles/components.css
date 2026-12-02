@@ -358,7 +358,8 @@
 }
 
 .segmented button,
-.segmented a {
+.segmented a,
+.segmented span {
   background: var(--ground);
   border: 0;
   padding: 6px 10px;
@@ -372,7 +373,7 @@
 }
 
 .segmented button[aria-pressed='true'],
-.segmented a[aria-current='page'] {
+.segmented [aria-current='page'] {
   background: var(--ink);
   color: var(--ground);
 }

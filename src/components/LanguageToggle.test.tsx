@@ -4,13 +4,13 @@ import userEvent from '@testing-library/user-event'
 import { LanguageToggle } from './LanguageToggle'
 import { LocaleProvider } from '../i18n/LocaleProvider'
 
-test('links to each language version and marks the current one', () => {
+test('links to the other language and marks the current one', () => {
   render(
     <LocaleProvider locale="es">
       <LanguageToggle />
     </LocaleProvider>,
   )
-  expect(screen.getByRole('link', { name: 'ES' })).toHaveAttribute('aria-current', 'page')
+  expect(screen.getByText('ES')).toHaveAttribute('aria-current', 'page')
   expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '../en/')
   expect(screen.getByRole('link', { name: 'EN' })).toHaveAttribute('hreflang', 'en')
 })
@@ -35,4 +35,14 @@ test('sets the document language', () => {
     </LocaleProvider>,
   )
   expect(document.documentElement.lang).toBe('en')
+})
+
+test('the current language is not a link, so selecting it again does not reload the page', () => {
+  render(
+    <LocaleProvider locale="en">
+      <LanguageToggle />
+    </LocaleProvider>,
+  )
+  expect(screen.queryByRole('link', { name: 'EN' })).toBeNull()
+  expect(screen.getAllByRole('link')).toHaveLength(1)
 })

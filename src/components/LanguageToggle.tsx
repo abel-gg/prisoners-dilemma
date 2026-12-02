@@ -13,18 +13,17 @@ export function LanguageToggle() {
   }
   return (
     <nav className="segmented" aria-label={copy.page.languageLabel}>
-      {LOCALES.map((l) => (
-        <a
-          key={l}
-          href={`../${l}/`}
-          hrefLang={l}
-          lang={l}
-          aria-current={locale === l ? 'page' : undefined}
-          onClick={() => remember(l)}
-        >
-          {l.toUpperCase()}
-        </a>
-      ))}
+      {LOCALES.map((l) =>
+        l === locale ? (
+          <span key={l} lang={l} aria-current="page">
+            {l.toUpperCase()}
+          </span>
+        ) : (
+          <a key={l} href={`../${l}/`} hrefLang={l} lang={l} onClick={() => remember(l)}>
+            {l.toUpperCase()}
+          </a>
+        ),
+      )}
     </nav>
   )
 }
