@@ -708,3 +708,89 @@ h3 {
 .bibliography a {
   overflow-wrap: anywhere;
 }
+
+/* Interactive layer over the evolution chart. */
+.eco-track {
+  position: absolute;
+  top: 8px;
+  bottom: 52px;
+  left: 48px;
+  right: 0;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+
+.eco-track:focus {
+  outline: none;
+}
+
+.eco-track:focus-visible {
+  outline: 2px solid var(--coop);
+  outline-offset: 4px;
+}
+
+.eco-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--ink);
+  pointer-events: none;
+}
+
+.eco-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--ground);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.eco-tip {
+  bottom: auto;
+  top: 0;
+  transform: translateX(14px);
+  min-width: 220px;
+}
+
+.eco-tip.is-left {
+  transform: translateX(calc(-100% - 14px));
+}
+
+.eco-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eco-tip-row .chip {
+  width: 9px;
+  height: 9px;
+}
+
+.eco-tip-extinct {
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+.eco-plot svg.has-focus .eco-line {
+  opacity: 0.15;
+}
+
+.eco-plot svg.has-focus .eco-line.is-focus {
+  opacity: 1;
+  stroke-width: 3.5;
+}
+
+.eco-table tbody tr {
+  cursor: default;
+}
+
+.eco-table tr.is-focus th,
+.eco-table tr.is-focus td {
+  background: var(--field);
+}

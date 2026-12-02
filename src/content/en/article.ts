@@ -119,6 +119,10 @@ export const article: typeof es = {
       y: 'Share',
       extensionNote: 'Our extension, applied to the first tournament',
       extinct: (g: number) => `dies out in generation ${g}`,
+      generation: (g: number) => `Generation ${g}`,
+      extinctCount: (n: number) =>
+        n === 1 ? 'One has already died out' : `${n} have already died out`,
+      hint: 'Hover or use the arrow keys to move through the generations',
       final: 'Final share',
       generations: (n: number) => `${n} generations`,
     },

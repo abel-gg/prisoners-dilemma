@@ -118,6 +118,10 @@ export const article = {
       y: 'Proporción',
       extensionNote: 'Extensión propia sobre el primer torneo',
       extinct: (g: number) => `desaparece en la generación ${g}`,
+      generation: (g: number) => `Generación ${g}`,
+      extinctCount: (n: number) =>
+        n === 1 ? 'Una ya ha desaparecido' : `${n} ya han desaparecido`,
+      hint: 'Pasa el ratón o usa las flechas para recorrer las generaciones',
       final: 'Proporción final',
       generations: (n: number) => `${n} generaciones`,
     },
