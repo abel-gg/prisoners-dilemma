@@ -5,6 +5,7 @@ import { SECTION_IDS, anchorOf } from '../sections/sections'
 import { DuelTape } from './DuelTape'
 import { LanguageToggle } from './LanguageToggle'
 import { PayoffMatrix } from './PayoffMatrix'
+import { ThemeToggle } from './ThemeToggle'
 
 export function Hero() {
   const copy = useCopy()
@@ -15,6 +16,7 @@ export function Hero() {
         <PayoffMatrix />
       </div>
       <div className="hero-top">
+        <ThemeToggle />
         <LanguageToggle />
       </div>
       <div className="hero-text">

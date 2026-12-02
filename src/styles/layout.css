@@ -32,6 +32,8 @@
   grid-area: top;
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
   padding: 2.4vh var(--gutter) 0 5vw;
 }
 

@@ -44,6 +44,7 @@ export const en: Copy = {
     title: 'The Prisoner’s Dilemma',
     dek: 'If both cooperate, both do well. But defecting pays more, whatever the other player does. In 1980 Robert Axelrod asked fourteen experts for a program to play this two hundred times against each of the others. The simplest one won.',
     languageLabel: 'Language',
+    theme: { label: 'Theme', light: 'Light', dark: 'Dark' },
     navLabel: 'Sections',
     placeholder: 'This part is not written yet.',
     footer:

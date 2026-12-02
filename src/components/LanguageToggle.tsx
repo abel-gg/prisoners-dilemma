@@ -4,7 +4,7 @@ import { LOCALES } from '../i18n/locale'
 export function LanguageToggle() {
   const { locale, setLocale, copy } = useLocale()
   return (
-    <div className="lang" role="group" aria-label={copy.page.languageLabel}>
+    <div className="segmented" role="group" aria-label={copy.page.languageLabel}>
       {LOCALES.map((l) => (
         <button
           key={l}

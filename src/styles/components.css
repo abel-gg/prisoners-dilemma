@@ -220,13 +220,13 @@
   background-color: var(--field);
 }
 
-/* Language toggle: a segmented control. */
-.lang {
+/* Segmented controls: language and theme. */
+.segmented {
   display: inline-flex;
   border: 2px solid var(--line);
 }
 
-.lang button {
+.segmented button {
   background: var(--ground);
   border: 0;
   padding: 6px 10px;
@@ -234,11 +234,11 @@
   letter-spacing: 0.02em;
 }
 
-.lang button:hover {
+.segmented button:hover {
   background: var(--field);
 }
 
-.lang button[aria-pressed='true'] {
+.segmented button[aria-pressed='true'] {
   background: var(--ink);
   color: var(--ground);
 }

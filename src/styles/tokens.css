@@ -23,3 +23,12 @@
   --gutter: max(5vw, 16px);
   --max: 1320px;
 }
+
+/* An explicit choice from the theme switch overrides the system preference. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

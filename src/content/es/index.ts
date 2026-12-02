@@ -32,6 +32,7 @@ export const es = {
     title: 'El dilema del prisionero',
     dek: 'Si los dos cooperan, ganan los dos. Pero traicionar paga más, haga lo que haga el otro. En 1980 Robert Axelrod pidió a catorce especialistas un programa que jugara a esto doscientas veces contra cada uno de los demás. Ganó el más simple.',
     languageLabel: 'Idioma',
+    theme: { label: 'Tema', light: 'Claro', dark: 'Oscuro' },
     navLabel: 'Secciones',
     placeholder: 'Esta parte todavía no está escrita.',
     footer:
