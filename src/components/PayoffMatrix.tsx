@@ -1,67 +1,51 @@
-import { dilemma } from '../content/es/dilemma'
-import { AXELROD_PAYOFFS, score } from '../engine/payoffs'
+import { useCopy } from '../i18n/LocaleProvider'
+import { score } from '../engine/payoffs'
 import type { Action } from '../engine/types'
 
-const MOVES: Action[] = ['C', 'D']
-const SYMBOL: Record<string, string> = { CC: 'R', CD: 'S', DC: 'T', DD: 'P' }
+const CELLS: [Action, Action][] = [
+  ['C', 'C'],
+  ['C', 'D'],
+  ['D', 'C'],
+  ['D', 'D'],
+]
+const SYMBOL = { CC: 'R', CD: 'S', DC: 'T', DD: 'P' } as const
 
 interface Props {
   /** Cell to highlight: [your move, opponent's move]. */
   highlight?: [Action, Action]
-  /** Hide the caption when the matrix is repeated next to the game. */
-  compact?: boolean
+  size?: 'poster' | 'small'
 }
 
-export function PayoffMatrix({ highlight, compact = false }: Props) {
-  const copy = dilemma.matrix
-  const label = (m: Action) => (m === 'C' ? copy.cooperate : copy.defect)
+/** The 2×2 payoff matrix drawn as four colour fields. */
+export function PayoffMatrix({ highlight, size = 'poster' }: Props) {
+  const copy = useCopy().matrix
   return (
-    <figure className={`payoff-figure${compact ? ' is-compact' : ''}`}>
-      <table className="payoff-matrix">
-        <thead>
-          <tr>
-            <td className="corner" />
-            <th scope="col" colSpan={2} className="axis">
-              {copy.opponent}
-            </th>
-          </tr>
-          <tr>
-            <th scope="col" className="axis">
-              {copy.you}
-            </th>
-            {MOVES.map((m) => (
-              <th scope="col" key={m}>
-                {label(m)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {MOVES.map((mine) => (
-            <tr key={mine}>
-              <th scope="row">{label(mine)}</th>
-              {MOVES.map((theirs) => {
-                const [a, b] = score(mine, theirs, AXELROD_PAYOFFS)
-                const symbol = SYMBOL[mine + theirs]
-                const active = highlight?.[0] === mine && highlight?.[1] === theirs
-                return (
-                  <td
-                    key={theirs}
-                    className={`cell cell-${mine}${theirs}${active ? ' is-active' : ''}`}
-                    aria-label={copy.cellLabel(label(mine), label(theirs), a, b, symbol)}
-                  >
-                    <span className="payoff num">
-                      {a}, {b}
-                    </span>
-                    <span className="symbol">{symbol}</span>
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {!compact && <figcaption>{copy.caption}</figcaption>}
-    </figure>
+    <div className={`matrix matrix-${size}`} role="list">
+      {CELLS.map(([mine, theirs]) => {
+        const key = `${mine}${theirs}` as keyof typeof SYMBOL
+        const [a, b] = score(mine, theirs)
+        const active = highlight && highlight[0] === mine && highlight[1] === theirs
+        return (
+          <div
+            key={key}
+            role="listitem"
+            className={`q q-${key}${active ? ' is-active' : ''}`}
+            aria-label={copy.cellLabel(copy.quadrants[key], a, b)}
+          >
+            <span className="q-symbol" aria-hidden="true">
+              {SYMBOL[key]}
+            </span>
+            <span className="q-score" aria-hidden="true">
+              {a}
+              <span className="q-dot">·</span>
+              {b}
+            </span>
+            <span className="q-label" aria-hidden="true">
+              {copy.quadrants[key]}
+            </span>
+          </div>
+        )
+      })}
+    </div>
   )
 }

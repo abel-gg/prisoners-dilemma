@@ -1,4 +1,4 @@
-import { sourceNote } from '../content/es/page'
+import { useCopy } from '../i18n/LocaleProvider'
 import type { Source } from '../data/historical'
 
 interface Props {
@@ -8,10 +8,11 @@ interface Props {
 }
 
 /** Short citation for a figure, flagged when it could not be verified. */
-export function SourceNote({ source, verified = true, prefix = sourceNote.prefix }: Props) {
+export function SourceNote({ source, verified = true, prefix }: Props) {
+  const { sourceNote } = useCopy()
   return (
     <cite className="source">
-      {prefix}:{' '}
+      {prefix ?? sourceNote.prefix}:{' '}
       {source.url ? (
         <a href={source.url} title={source.full} target="_blank" rel="noreferrer">
           {source.short}

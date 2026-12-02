@@ -1,50 +1,25 @@
+/*
+  Poster direction: a warm paper ground, black ink, and two working colours
+  that carry meaning everywhere on the page: blue cooperates, vermilion defects.
+*/
 :root {
   color-scheme: light dark;
 
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
-  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  --display: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --text: 'Inter Variable', Inter, system-ui, sans-serif;
 
-  --bg: #fbfaf7;
-  --bg-raised: #ffffff;
-  --fg: #1c1c1a;
-  --muted: #5d5b55;
-  --rule: #dcd8cf;
-  --rule-strong: #b9b4a8;
-  --link: #1f4f7a;
-  --focus: #1f4f7a;
+  --ground: light-dark(#f4f3ef, #111110);
+  --ink: light-dark(#0d0d0d, #f1efe9);
+  --muted: light-dark(#55534d, #a6a39a);
+  --field: light-dark(#e6e3da, #24231f);
+  --line: light-dark(#0d0d0d, #f1efe9);
+  --soft-line: light-dark(#cfcbbf, #3a3833);
 
-  /* Cooperate and defect: the only two colours that carry meaning. */
-  --coop: #2c6a55;
-  --coop-soft: #e2eee8;
-  --defect: #a3412d;
-  --defect-soft: #f4e0da;
+  --coop: light-dark(#1d3fd8, #4a68ff);
+  --on-coop: #ffffff;
+  --defect: light-dark(#ff4a1c, #ff5a2e);
+  --on-defect: #0d0d0d;
 
-  --measure: 42rem;
-  --wide: 62rem;
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2.5rem;
-  --space-6: 4rem;
-  --radius: 4px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161614;
-    --bg-raised: #1e1e1b;
-    --fg: #e8e5de;
-    --muted: #a39f95;
-    --rule: #34322d;
-    --rule-strong: #4d4a43;
-    --link: #8db8de;
-    --focus: #8db8de;
-
-    --coop: #6db398;
-    --coop-soft: #1f3a30;
-    --defect: #e08a72;
-    --defect-soft: #45261e;
-  }
+  --gutter: max(5vw, 16px);
+  --max: 1320px;
 }

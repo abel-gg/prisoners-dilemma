@@ -1,5 +1,5 @@
-import { Toc } from './components/Toc'
-import { page } from './content/es/page'
+import { Hero } from './components/Hero'
+import { useCopy } from './i18n/LocaleProvider'
 import { DilemmaSection } from './sections/01Dilemma'
 import { TournamentSection } from './sections/02Tournament'
 import { StrategiesSection } from './sections/03Strategies'
@@ -10,15 +10,11 @@ import { SecondTournamentSection } from './sections/07SecondTournament'
 import { SourcesSection } from './sections/08Sources'
 
 export default function App() {
+  const copy = useCopy()
   return (
-    <div className="layout">
-      <Toc />
-      <main className="article">
-        <header className="masthead">
-          <p className="kicker">{page.kicker}</p>
-          <h1>{page.title}</h1>
-          <p className="dek">{page.dek}</p>
-        </header>
+    <>
+      <Hero />
+      <main>
         <DilemmaSection />
         <TournamentSection />
         <StrategiesSection />
@@ -27,10 +23,10 @@ export default function App() {
         <EvolutionSection />
         <SecondTournamentSection />
         <SourcesSection />
-        <footer className="site-footer">
-          <p>{page.footer}</p>
-        </footer>
       </main>
-    </div>
+      <footer className="site-footer">
+        <p>{copy.page.footer}</p>
+      </footer>
+    </>
   )
 }

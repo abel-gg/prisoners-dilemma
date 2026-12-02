@@ -1,10 +1,10 @@
-import { page } from '../content/es/page'
+import { useCopy } from '../i18n/LocaleProvider'
 import { Section } from './Section'
 
 export function EvolutionSection() {
   return (
     <Section id="evolution">
-      <p className="placeholder">{page.placeholder}</p>
+      <p className="placeholder">{useCopy().page.placeholder}</p>
     </Section>
   )
 }
