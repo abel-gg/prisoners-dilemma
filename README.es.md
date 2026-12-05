@@ -1,6 +1,6 @@
 # El dilema del prisionero y el torneo de Axelrod
 
-[Read in English](README.md)
+[Read in English](README.md) · [Ver la página](https://abel-gg.github.io/prisoners-dilemma/)
 
 Un ensayo interactivo sobre el dilema del prisionero repetido y el torneo por ordenador que Robert Axelrod organizó en 1980. Reconstruye los quince programas originales, permite volver a jugar el torneo con tus propios parámetros y contrasta las conclusiones publicadas con la simulación.
 
@@ -41,7 +41,7 @@ La compilación genera `/es/` y `/en/` ya renderizadas, una página raíz que re
 SITE_URL=https://example.org/prisoners-dilemma npm run build
 ```
 
-Las rutas de los recursos son relativas, así que `dist/` se puede servir desde cualquier alojamiento estático, también en una subruta como la de GitHub Pages.
+Las rutas de los recursos son relativas, así que `dist/` se puede servir desde cualquier alojamiento estático, también en una subruta como la de GitHub Pages. Cada push a `main` pasa los tests, compila la página y la publica en GitHub Pages (`.github/workflows/deploy.yml`).
 
 ## Cómo está hecho
 

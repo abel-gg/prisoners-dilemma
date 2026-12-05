@@ -1,6 +1,6 @@
 # The Prisoner’s Dilemma and Axelrod’s tournament
 
-[Leer en español](README.es.md)
+[Leer en español](README.es.md) · [Live site](https://abel-gg.github.io/prisoners-dilemma/)
 
 An interactive essay on the iterated prisoner’s dilemma and the computer tournament Robert Axelrod ran in 1980. It rebuilds the fifteen original programs, lets you replay the tournament with your own settings and checks the published conclusions against the simulation.
 
@@ -41,7 +41,7 @@ The build prerenders `/es/` and `/en/`, writes a root page that redirects to the
 SITE_URL=https://example.org/prisoners-dilemma npm run build
 ```
 
-Asset paths are relative, so `dist/` can be served from any static host, including under a sub-path such as GitHub Pages.
+Asset paths are relative, so `dist/` can be served from any static host, including under a sub-path such as GitHub Pages. Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
 
 ## How it is built
 
